@@ -1,0 +1,31 @@
+name: Sync fork with upstream
+
+on:
+  schedule:
+    - cron: "0 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Sync from Faithmanex
+        env:
+          UPSTREAM_TOKEN: ${{ secrets.UPSTREAM_TOKEN }}
+        run: |
+          UPSTREAM="Faithmanex/citepilot"
+          BRANCH="${GITHUB_REF_NAME}"
+          if [ -n "$UPSTREAM_TOKEN" ]; then
+            git remote add upstream "https://x-access-token:${UPSTREAM_TOKEN}@github.com/${UPSTREAM}.git"
+          else
+            git remote add upstream "https://github.com/${UPSTREAM}.git"
+          fi
+          git fetch upstream "$BRANCH"
+          git merge --ff-only "upstream/$BRANCH"
+          git push origin "HEAD:$BRANCH"
