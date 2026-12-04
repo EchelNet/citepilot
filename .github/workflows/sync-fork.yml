@@ -22,7 +22,7 @@ jobs:
           UPSTREAM="Faithmanex/citepilot"
           BRANCH="${GITHUB_REF_NAME}"
           if [ -n "$UPSTREAM_TOKEN" ]; then
-            git remote add upstream "https://x-access-token:${UPSTREAM_TOKEN}@github.com/${UPSTREAM}.git"
+            git remote add upstream "https://EchelNet:${UPSTREAM_TOKEN}@github.com/${UPSTREAM}.git"
           else
             git remote add upstream "https://github.com/${UPSTREAM}.git"
           fi
