@@ -18,9 +18,12 @@ jobs:
       - name: Sync from Faithmanex
         env:
           UPSTREAM_TOKEN: ${{ secrets.UPSTREAM_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           UPSTREAM="Faithmanex/citepilot"
           BRANCH="${GITHUB_REF_NAME}"
+          git config --unset-all "http.https://github.com/.extraheader" || true
+          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
           if [ -n "$UPSTREAM_TOKEN" ]; then
             git remote add upstream "https://EchelNet:${UPSTREAM_TOKEN}@github.com/${UPSTREAM}.git"
           else
