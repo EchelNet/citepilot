@@ -40,7 +40,7 @@ export const DocumentEditorCanvas: React.FC<DocumentEditorCanvasProps> = ({
           <div className="flex items-center gap-2">
             <span
               className={`w-2.5 h-2.5 rounded-full ${
-                isCustomTyping ? "bg-[#93650f]" : "bg-[#2c3e8c]"
+                isCustomTyping ? "bg-[#93650f]" : "bg-[#1E5E4B]"
               }`}
               aria-hidden="true"
             />

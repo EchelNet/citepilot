@@ -78,7 +78,7 @@ function StyleSelect({
 }) {
   return (
     <select
-      className="bg-[#ffffff] border border-[#8f836c] text-[#221d16] text-xs font-bold h-9 px-3 rounded-lg outline-none focus:border-[#2c3e8c] transition-colors cursor-pointer"
+      className="bg-[#ffffff] border border-[#8f836c] text-[#221d16] text-xs font-bold h-9 px-3 rounded-lg outline-none focus:border-[#1E5E4B] transition-colors cursor-pointer"
       value={style}
       onChange={(e) => onStyleChange(e.target.value as CitationStyle)}
       aria-label="Citation style"
@@ -155,7 +155,7 @@ export default function Topbar({
           <div
             className={`flex items-center gap-2 text-xs font-semibold px-3 py-1.5 rounded-lg border transition-all ${
               hasDocument
-                ? "bg-[#e7e9f5] border-[#c9cee8] text-[#2c3e8c]"
+                ? "bg-[#E7F0EC] border-[#BFD3C0] text-[#1E5E4B]"
                 : "bg-[#faf6ec] border-[#d9cfb8] text-[#5c5344]"
             }`}
           >
@@ -181,7 +181,7 @@ export default function Topbar({
           <button
             type="button"
             data-testid="run-audit-btn"
-            className="flex items-center gap-2 h-10 px-4 bg-[#2c3e8c] hover:bg-[#24357a] text-white font-bold text-xs rounded-lg shadow-none transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+            className="flex items-center gap-2 h-10 px-4 bg-[#1E5E4B] hover:bg-[#174A3B] text-white font-bold text-xs rounded-lg shadow-none transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
             onClick={onRunAudit}
             disabled={progress.visible || !hasDocument}
             aria-label="Run citation audit"
@@ -253,7 +253,7 @@ export default function Topbar({
             aria-label="Audit progress"
             aria-valuetext={`Audit in progress for ${elapsed} seconds`}
           >
-            <div className="h-full w-full bg-[#2c3e8c] rounded-lg audit-progress-bar" />
+            <div className="h-full w-full bg-[#1E5E4B] rounded-lg audit-progress-bar" />
           </div>
           <div
             className="text-[11px] text-[#5c5344] font-mono mt-1 flex flex-wrap items-center gap-x-2"

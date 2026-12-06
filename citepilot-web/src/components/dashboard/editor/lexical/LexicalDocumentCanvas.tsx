@@ -135,7 +135,7 @@ export function LexicalDocumentCanvas({
               <ContentEditable
                 data-testid="lexical-content-editable"
                 aria-label="Academic Manuscript Word-Style Editor"
-                className="outline-none min-h-[420px] py-0.5 selection:bg-[#e7e9f5]"
+                className="outline-none min-h-[420px] py-0.5 selection:bg-[#E7F0EC]"
               />
             }
             placeholder={

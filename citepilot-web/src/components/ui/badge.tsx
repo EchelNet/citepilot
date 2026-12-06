@@ -41,25 +41,25 @@ const VARIANT_STYLES: Record<
 > = {
   // Teal (Missing Citation / Verified)
   teal: {
-    bg: "bg-[#e7e9f5]",
-    text: "text-[#2c3e8c]",
-    border: "border-[#c9cee8]",
-    dot: "bg-[#2c3e8c]",
-    hover: "hover:bg-[#e7e9f5]",
+    bg: "bg-[#E7F0EC]",
+    text: "text-[#1E5E4B]",
+    border: "border-[#BFD3C0]",
+    dot: "bg-[#1E5E4B]",
+    hover: "hover:bg-[#E7F0EC]",
   },
   "missing-citation": {
-    bg: "bg-[#e7e9f5]",
-    text: "text-[#2c3e8c]",
-    border: "border-[#c9cee8]",
-    dot: "bg-[#2c3e8c]",
-    hover: "hover:bg-[#e7e9f5]",
+    bg: "bg-[#E7F0EC]",
+    text: "text-[#1E5E4B]",
+    border: "border-[#BFD3C0]",
+    dot: "bg-[#1E5E4B]",
+    hover: "hover:bg-[#E7F0EC]",
   },
   verified: {
-    bg: "bg-[#e7e9f5]",
-    text: "text-[#2c3e8c]",
-    border: "border-[#c9cee8]",
-    dot: "bg-[#2c3e8c]",
-    hover: "hover:bg-[#e7e9f5]",
+    bg: "bg-[#E7F0EC]",
+    text: "text-[#1E5E4B]",
+    border: "border-[#BFD3C0]",
+    dot: "bg-[#1E5E4B]",
+    hover: "hover:bg-[#E7F0EC]",
   },
 
   // Amber (Claim Needs Source / Warning)
@@ -135,18 +135,18 @@ const VARIANT_STYLES: Record<
 
   // Blue (Info / Style Advisory)
   blue: {
-    bg: "bg-[#e7e9f5]",
-    text: "text-[#2c3e8c]",
-    border: "border-[#c9cee8]",
-    dot: "bg-[#2c3e8c]",
-    hover: "hover:bg-[#c9cee8]/60",
+    bg: "bg-[#E7F0EC]",
+    text: "text-[#1E5E4B]",
+    border: "border-[#BFD3C0]",
+    dot: "bg-[#1E5E4B]",
+    hover: "hover:bg-[#BFD3C0]/60",
   },
   info: {
-    bg: "bg-[#e7e9f5]",
-    text: "text-[#2c3e8c]",
-    border: "border-[#c9cee8]",
-    dot: "bg-[#2c3e8c]",
-    hover: "hover:bg-[#c9cee8]/60",
+    bg: "bg-[#E7F0EC]",
+    text: "text-[#1E5E4B]",
+    border: "border-[#BFD3C0]",
+    dot: "bg-[#1E5E4B]",
+    hover: "hover:bg-[#BFD3C0]/60",
   },
 
   // Dark (On dark canvases)

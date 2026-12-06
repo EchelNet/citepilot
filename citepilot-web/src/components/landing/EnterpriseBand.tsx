@@ -8,7 +8,7 @@ import { Calendar } from "lucide-react";
 export default function EnterpriseBand() {
   return (
     <section
-      className="w-full bg-[#2c3e8c] text-white py-20 sm:py-24 md:py-28 relative overflow-hidden"
+      className="w-full bg-[#1E5E4B] text-white py-20 sm:py-24 md:py-28 relative overflow-hidden"
       id="enterprise"
       role="region"
       aria-label="CitePilot for institutions"
@@ -64,7 +64,7 @@ export default function EnterpriseBand() {
                 window.location.href =
                   "mailto:support@citepilot.ai?subject=CitePilot%20institutional%20trial";
               }}
-              className="w-full sm:w-auto font-bold text-[15px] border-white hover:bg-white hover:text-[#2c3e8c] shadow-none"
+              className="w-full sm:w-auto font-bold text-[15px] border-white hover:bg-white hover:text-[#1E5E4B] shadow-none"
               data-testid="enterprise-btn-trial"
             >
               Request institutional trial

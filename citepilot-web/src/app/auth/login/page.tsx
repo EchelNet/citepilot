@@ -20,7 +20,7 @@ export default function LoginPage() {
         </h2>
         <p className="mt-2 text-sm text-[#5c5344]">
           Or{" "}
-          <Link href="/auth/signup" className="font-semibold text-[#2c3e8c] hover:underline">
+          <Link href="/auth/signup" className="font-semibold text-[#1E5E4B] hover:underline">
             create a new CitePilot account
           </Link>
         </p>

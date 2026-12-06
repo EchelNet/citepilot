@@ -80,8 +80,8 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
       )}
 
       {successMsg && (
-        <div className="p-3 bg-[#e7e9f5] border border-[#c9cee8] text-[#2c3e8c] text-sm rounded-lg flex items-start gap-2">
-          <CheckCircle2 className="w-5 h-5 shrink-0 text-[#2c3e8c] mt-0.5" />
+        <div className="p-3 bg-[#E7F0EC] border border-[#BFD3C0] text-[#1E5E4B] text-sm rounded-lg flex items-start gap-2">
+          <CheckCircle2 className="w-5 h-5 shrink-0 text-[#1E5E4B] mt-0.5" />
           <span>{successMsg}</span>
         </div>
       )}
@@ -100,7 +100,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Dr. Eleanor Vance"
-                className="w-full pl-10 pr-4 py-2.5 bg-[#ffffff] border border-[#d9cfb8] rounded-lg text-sm text-[#221d16] focus:outline-none focus:ring-2 focus:ring-[#2c3e8c] focus:border-transparent transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-[#ffffff] border border-[#d9cfb8] rounded-lg text-sm text-[#221d16] focus:outline-none focus:ring-2 focus:ring-[#1E5E4B] focus:border-transparent transition-all"
               />
             </div>
           </div>
@@ -118,7 +118,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="eleanor.vance@university.edu"
-              className="w-full pl-10 pr-4 py-2.5 bg-[#ffffff] border border-[#d9cfb8] rounded-lg text-sm text-[#221d16] focus:outline-none focus:ring-2 focus:ring-[#2c3e8c] focus:border-transparent transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#ffffff] border border-[#d9cfb8] rounded-lg text-sm text-[#221d16] focus:outline-none focus:ring-2 focus:ring-[#1E5E4B] focus:border-transparent transition-all"
             />
           </div>
         </div>
@@ -136,7 +136,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••••••"
-              className="w-full pl-10 pr-4 py-2.5 bg-[#ffffff] border border-[#d9cfb8] rounded-lg text-sm text-[#221d16] focus:outline-none focus:ring-2 focus:ring-[#2c3e8c] focus:border-transparent transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#ffffff] border border-[#d9cfb8] rounded-lg text-sm text-[#221d16] focus:outline-none focus:ring-2 focus:ring-[#1E5E4B] focus:border-transparent transition-all"
             />
           </div>
         </div>
@@ -144,7 +144,7 @@ export default function AuthForm({ mode }: { mode: "login" | "signup" }) {
         <button
           type="submit"
           disabled={loading || oauthLoading}
-          className="w-full py-2.5 px-4 bg-[#2c3e8c] hover:bg-[#24357a] text-white text-sm font-semibold rounded-lg shadow-none flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+          className="w-full py-2.5 px-4 bg-[#1E5E4B] hover:bg-[#174A3B] text-white text-sm font-semibold rounded-lg shadow-none flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
         >
           {loading ? (
             <Loader2 className="w-4 h-4 animate-spin" />

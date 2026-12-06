@@ -90,9 +90,9 @@ export default function InputArea({
         <div
           className={`border border-dashed rounded-lg p-4 text-center transition-all flex flex-col items-center justify-center min-h-[150px] ${
             isDragging
-              ? "border-[#2c3e8c] bg-[#e7e9f5]"
+              ? "border-[#1E5E4B] bg-[#E7F0EC]"
               : hasFile
-                ? "border-[#2c3e8c] bg-[#e7e9f5]/40"
+                ? "border-[#1E5E4B] bg-[#E7F0EC]/40"
                 : "border-[#8f836c] bg-[#faf6ec]"
           }`}
           onDragOver={(e) => {
@@ -120,7 +120,7 @@ export default function InputArea({
 
           {hasFile ? (
             <>
-              <FileText className="w-6 h-6 text-[#2c3e8c] mb-2" aria-hidden="true" />
+              <FileText className="w-6 h-6 text-[#1E5E4B] mb-2" aria-hidden="true" />
               <p className="text-xs font-bold text-[#221d16] break-all px-2">
                 Selected file: {fileName}
               </p>
@@ -129,7 +129,7 @@ export default function InputArea({
                 onClick={() => fileInputRef.current?.click()}
                 disabled={disabled}
                 aria-describedby="input-help"
-                className="mt-2 text-xs font-bold text-[#2c3e8c] underline min-h-11 px-3 rounded-lg hover:bg-[#e7e9f5] transition-colors cursor-pointer disabled:opacity-50"
+                className="mt-2 text-xs font-bold text-[#1E5E4B] underline min-h-11 px-3 rounded-lg hover:bg-[#E7F0EC] transition-colors cursor-pointer disabled:opacity-50"
               >
                 Choose a different file
               </button>
@@ -140,7 +140,7 @@ export default function InputArea({
               onClick={() => fileInputRef.current?.click()}
               disabled={disabled}
               aria-describedby="input-help upload-formats"
-              className="flex flex-col items-center justify-center gap-1 w-full min-h-[110px] rounded-lg cursor-pointer disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2c3e8c]"
+              className="flex flex-col items-center justify-center gap-1 w-full min-h-[110px] rounded-lg cursor-pointer disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E5E4B]"
             >
               <UploadCloud className="w-6 h-6 text-[#5c5344] mb-1" aria-hidden="true" />
               <span className="text-xs font-bold text-[#221d16]">
@@ -175,7 +175,7 @@ export default function InputArea({
           <textarea
             id="manuscript-text"
             aria-describedby="input-help text-counter"
-            className="w-full flex-1 min-h-[110px] border border-[#8f836c] focus:border-[#2c3e8c] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2c3e8c] rounded-lg p-3 font-mono text-xs text-[#221d16] resize-none bg-[#ffffff] placeholder:text-[#6b6152] transition-colors"
+            className="w-full flex-1 min-h-[110px] border border-[#8f836c] focus:border-[#1E5E4B] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1E5E4B] rounded-lg p-3 font-mono text-xs text-[#221d16] resize-none bg-[#ffffff] placeholder:text-[#6b6152] transition-colors"
             value={text}
             disabled={disabled}
             placeholder="Paste manuscript text or reference list here…"

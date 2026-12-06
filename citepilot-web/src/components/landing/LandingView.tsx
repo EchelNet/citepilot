@@ -19,7 +19,7 @@ export default function LandingView() {
       role="region"
       aria-label="CitePilot Landing Page"
       data-testid="landing-view"
-      className="min-h-screen bg-[#f1ebdc] text-[#221d16] flex flex-col font-sans selection:bg-[#e7e9f5] selection:text-[#2c3e8c]"
+      className="min-h-screen bg-[#f1ebdc] text-[#221d16] flex flex-col font-sans selection:bg-[#E7F0EC] selection:text-[#1E5E4B]"
     >
       {/* 1. 64px Sticky Top Navigation */}
       <Header />

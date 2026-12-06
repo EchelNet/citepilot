@@ -81,7 +81,7 @@ export default function Footer() {
             <div>
               <Link
                 href="/"
-                className="inline-flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c3e8c] rounded-lg"
+                className="inline-flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5E4B] rounded-lg"
                 aria-label="CitePilot Home"
                 data-testid="footer-logo"
               >
@@ -124,7 +124,7 @@ export default function Footer() {
                       <button
                         type="button"
                         onClick={handleOpenCookieSettings}
-                        className="text-[#d9cfb8] hover:text-white transition-colors cursor-pointer text-left inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#2c3e8c] rounded"
+                        className="text-[#d9cfb8] hover:text-white transition-colors cursor-pointer text-left inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1E5E4B] rounded"
                         data-testid="footer-cookie-settings-btn"
                       >
                         {link.label}
@@ -134,7 +134,7 @@ export default function Footer() {
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[#d9cfb8] hover:text-white transition-colors inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#2c3e8c] rounded"
+                        className="text-[#d9cfb8] hover:text-white transition-colors inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1E5E4B] rounded"
                       >
                         <span>{link.label}</span>
                         <ExternalLink className="w-3 h-3 text-white/40" aria-hidden="true" />
@@ -142,11 +142,11 @@ export default function Footer() {
                     ) : (
                       <Link
                         href={link.href}
-                        className="text-[#d9cfb8] hover:text-white transition-colors inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#2c3e8c] rounded"
+                        className="text-[#d9cfb8] hover:text-white transition-colors inline-flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#1E5E4B] rounded"
                       >
                         <span>{link.label}</span>
                         {link.badge && (
-                          <span className="px-1.5 py-0.2 rounded-[4px] bg-[#2c3e8c] text-white text-[10px] font-mono font-bold">
+                          <span className="px-1.5 py-0.2 rounded-[4px] bg-[#1E5E4B] text-white text-[10px] font-mono font-bold">
                             {link.badge}
                           </span>
                         )}

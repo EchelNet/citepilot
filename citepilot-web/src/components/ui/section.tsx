@@ -14,7 +14,7 @@ const VARIANT_MAP: Record<string, string> = {
   cloud: "bg-[#faf6ec] text-[#221d16] border-y border-[#d9cfb8]",
   midnight: "bg-[#14181f] text-white",
   ink: "bg-[#221d16] text-white",
-  teal: "bg-[#2c3e8c] text-white",
+  teal: "bg-[#1E5E4B] text-white",
   bordered: "bg-[#ffffff] text-[#221d16] border-b border-[#d9cfb8]",
 };
 

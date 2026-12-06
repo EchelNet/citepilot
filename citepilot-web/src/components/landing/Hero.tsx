@@ -44,7 +44,7 @@ export default function Hero() {
           data-testid="hero-headline"
         >
           Write with absolute <br className="hidden sm:inline" />
-          <span className="text-[#2c3e8c]">academic confidence.</span>
+          <span className="text-[#1E5E4B]">academic confidence.</span>
         </h1>
 
         {/* Centered Editorial Subtext */}
@@ -102,7 +102,7 @@ export default function Hero() {
         >
           <div className="flex items-center justify-between px-4 py-2.5 bg-[#faf6ec] border border-b-0 border-[#d9cfb8] rounded-t-lg text-xs font-semibold text-[#5c5344]">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-[3px] bg-[#2c3e8c] inline-block" />
+              <span className="w-2.5 h-2.5 rounded-[3px] bg-[#1E5E4B] inline-block" />
               <span>See CitePilot on an example document</span>
             </div>
             <span className="text-[#6b6152] hidden sm:inline">No sign-up needed</span>

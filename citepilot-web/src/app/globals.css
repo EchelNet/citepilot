@@ -4,11 +4,11 @@
   /* ==========================================================================
      Paper & Ink Editorial Color Palette Tokens (Warm Sepia System)
      ========================================================================== */
-  --color-teal-primary: #2c3e8c;
-  --color-teal-hover: #24357a;
-  --color-teal-active: #1b2a66;
-  --color-teal-tint: #e7e9f5;
-  --color-teal-border: #c9cee8;
+  --color-teal-primary: #1E5E4B;
+  --color-teal-hover: #174A3B;
+  --color-teal-active: #123A2F;
+  --color-teal-tint: #E7F0EC;
+  --color-teal-border: #BFD3C0;
 
   --color-midnight-navy: #14181f;
   --color-ink-black: #221d16;
@@ -33,9 +33,9 @@
   --color-status-verified-bg: #dee8dd;
   --color-status-verified-border: #bfd3c0;
   /* Navy / Accent / Missing Citation */
-  --color-status-teal: #2c3e8c;
-  --color-status-teal-bg: #e7e9f5;
-  --color-status-teal-border: #c9cee8;
+  --color-status-teal: #1E5E4B;
+  --color-status-teal-bg: #E7F0EC;
+  --color-status-teal-border: #BFD3C0;
 
   /* Ochre / Warning / Claim Needs Source */
   --color-status-warning: #7a530c;
@@ -66,12 +66,12 @@
   --color-status-red-border: #ddb3aa;
 
   /* Navy / Info / Citation Style Advisory */
-  --color-status-info: #2c3e8c;
-  --color-status-info-bg: #e7e9f5;
-  --color-status-info-border: #c9cee8;
-  --color-status-blue: #2c3e8c;
-  --color-status-blue-bg: #e7e9f5;
-  --color-status-blue-border: #c9cee8;
+  --color-status-info: #1E5E4B;
+  --color-status-info-bg: #E7F0EC;
+  --color-status-info-border: #BFD3C0;
+  --color-status-blue: #1E5E4B;
+  --color-status-blue-bg: #E7F0EC;
+  --color-status-blue-border: #BFD3C0;
 
   /* ==========================================================================
      Backward-Compatibility Aliases for Monorepo Dashboard Components
@@ -83,16 +83,16 @@
   --color-card: #ffffff;
   --color-rule: #d9cfb8;
   --color-line: #d9cfb8;
-  --color-brand: #2c3e8c;
-  --color-brand-hover: #24357a;
-  --color-brand-bg: #e7e9f5;
+  --color-brand: #1E5E4B;
+  --color-brand-hover: #174A3B;
+  --color-brand-bg: #E7F0EC;
   --color-verified: #3b6647;
   --color-verified-bg: #dee8dd;
   --color-warning: #7a530c;
   --color-warning-bg: #f1e4c8;
   --color-error: #a32b21;
   --color-error-bg: #f3dcd6;
-  --color-focus-ring: #2c3e8c;
+  --color-focus-ring: #1E5E4B;
 
   --color-sidebar: #14181f;
   --color-sidebar-line: #252b36;

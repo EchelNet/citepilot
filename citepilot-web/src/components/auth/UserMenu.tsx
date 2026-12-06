@@ -40,7 +40,7 @@ export default function UserMenu({ onOpenAuth, onOpenSubscription }: UserMenuPro
       <div className="flex items-center gap-2">
         <button
           onClick={onOpenAuth}
-          className="px-3.5 py-1.5 text-xs font-semibold text-[#2c3e8c] bg-[#e7e9f5] hover:bg-[#c9cee8]/30 rounded-lg transition-colors cursor-pointer"
+          className="px-3.5 py-1.5 text-xs font-semibold text-[#1E5E4B] bg-[#E7F0EC] hover:bg-[#BFD3C0]/30 rounded-lg transition-colors cursor-pointer"
         >
           Sign In
         </button>
@@ -67,7 +67,7 @@ export default function UserMenu({ onOpenAuth, onOpenSubscription }: UserMenuPro
         aria-label={`Account menu for ${displayName}`}
         className="flex items-center gap-2.5 px-2.5 py-1.5 min-h-11 rounded-lg hover:bg-[#faf6ec] transition-all text-left cursor-pointer border border-transparent hover:border-[#d9cfb8]"
       >
-        <div className="w-8 h-8 rounded-full bg-[#2c3e8c] text-white font-bold text-xs flex items-center justify-center shadow-none">
+        <div className="w-8 h-8 rounded-full bg-[#1E5E4B] text-white font-bold text-xs flex items-center justify-center shadow-none">
           {profile?.avatar_url ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -85,7 +85,7 @@ export default function UserMenu({ onOpenAuth, onOpenSubscription }: UserMenuPro
           </span>
           <span
             className={`text-[10px] font-semibold leading-tight ${
-              isPro ? "text-[#2c3e8c]" : "text-[#6b6152]"
+              isPro ? "text-[#1E5E4B]" : "text-[#6b6152]"
             }`}
           >
             {tierLabel}
@@ -106,11 +106,11 @@ export default function UserMenu({ onOpenAuth, onOpenSubscription }: UserMenuPro
               <span
                 className={`inline-flex items-center gap-1 px-2 py-0.5 rounded-[4px] text-[10px] font-bold ${
                   isPro
-                    ? "bg-[#e7e9f5] text-[#2c3e8c] border border-[#c9cee8]"
+                    ? "bg-[#E7F0EC] text-[#1E5E4B] border border-[#BFD3C0]"
                     : "bg-[#faf6ec] text-[#5c5344] border border-[#d9cfb8]"
                 }`}
               >
-                {isPro ? <Sparkles className="w-2.5 h-2.5 text-[#2c3e8c]" /> : <Shield className="w-2.5 h-2.5" />}
+                {isPro ? <Sparkles className="w-2.5 h-2.5 text-[#1E5E4B]" /> : <Shield className="w-2.5 h-2.5" />}
                 {tierLabel}
               </span>
             </div>
@@ -123,9 +123,9 @@ export default function UserMenu({ onOpenAuth, onOpenSubscription }: UserMenuPro
                   setDropdownOpen(false);
                   onOpenSubscription();
                 }}
-                className="w-full px-4 py-2 text-left text-xs font-bold text-[#2c3e8c] hover:bg-[#e7e9f5] flex items-center gap-2 transition-colors cursor-pointer"
+                className="w-full px-4 py-2 text-left text-xs font-bold text-[#1E5E4B] hover:bg-[#E7F0EC] flex items-center gap-2 transition-colors cursor-pointer"
               >
-                <Sparkles className="w-4 h-4 text-[#2c3e8c]" />
+                <Sparkles className="w-4 h-4 text-[#1E5E4B]" />
                 Upgrade to Pro (Unlimited)
               </button>
             )}
@@ -138,7 +138,7 @@ export default function UserMenu({ onOpenAuth, onOpenSubscription }: UserMenuPro
                 }}
                 className="w-full px-4 py-2 text-left text-xs font-medium text-[#221d16] hover:bg-[#faf6ec] flex items-center gap-2 transition-colors cursor-pointer"
               >
-                <CheckCircle className="w-4 h-4 text-[#2c3e8c]" />
+                <CheckCircle className="w-4 h-4 text-[#1E5E4B]" />
                 Manage Subscription
               </button>
             )}
