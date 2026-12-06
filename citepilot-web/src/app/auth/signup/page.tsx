@@ -20,7 +20,7 @@ export default function SignUpPage() {
         </h2>
         <p className="mt-2 text-sm text-[#5c5344]">
           Already have an account?{" "}
-          <Link href="/auth/login" className="font-semibold text-[#2c3e8c] hover:underline">
+          <Link href="/auth/login" className="font-semibold text-[#1E5E4B] hover:underline">
             Sign in here
           </Link>
         </p>

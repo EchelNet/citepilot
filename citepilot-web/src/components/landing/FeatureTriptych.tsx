@@ -22,8 +22,8 @@ const CAPABILITIES: Capability[] = [
     icon: Search,
     badgeLabel: "01 · CITATIONS",
     badgeVariant: "teal",
-    iconColor: "#2c3e8c",
-    iconBg: "#e7e9f5",
+    iconColor: "#1E5E4B",
+    iconBg: "#E7F0EC",
     title: "Check every citation against your reference list",
     description:
       "CitePilot matches each in-text citation to an entry in your reference list, and checks your reference entries against Crossref and OpenAlex records.",

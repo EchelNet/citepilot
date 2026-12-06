@@ -128,7 +128,7 @@ export default function Sidebar({
             <button
               ref={closeButtonRef}
               type="button"
-              className="md:hidden text-[#c9cee8] hover:text-white p-2 min-w-11 min-h-11 flex items-center justify-center rounded-lg"
+              className="md:hidden text-[#BFD3C0] hover:text-white p-2 min-w-11 min-h-11 flex items-center justify-center rounded-lg"
               onClick={onClose}
               aria-label="Close navigation"
             >
@@ -148,7 +148,7 @@ export default function Sidebar({
                 key={item.panel}
                 className={`flex items-center gap-2.5 w-full text-left px-3 py-2.5 min-h-11 rounded-lg text-[13px] font-semibold transition-all cursor-pointer ${
                   isActive
-                    ? "bg-[#2c3e8c] text-white shadow-none"
+                    ? "bg-[#1E5E4B] text-white shadow-none"
                     : "text-[#d9cfb8] hover:text-white hover:bg-white/10"
                 }`}
                 onClick={() => {
@@ -171,15 +171,15 @@ export default function Sidebar({
         <div className="px-3 pb-4 pt-2 border-t border-[#14181f] space-y-2">
           <button
             onClick={onOpenSubscription}
-            className="w-full py-2.5 px-3 min-h-11 bg-[#2c3e8c] hover:bg-[#24357a] text-white font-bold text-xs rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer shadow-none"
+            className="w-full py-2.5 px-3 min-h-11 bg-[#1E5E4B] hover:bg-[#174A3B] text-white font-bold text-xs rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer shadow-none"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#c9cee8]" aria-hidden="true" />
+            <Sparkles className="w-3.5 h-3.5 text-[#BFD3C0]" aria-hidden="true" />
             Upgrade to Pro
           </button>
 
           <button
             onClick={() => router.push("/")}
-            className="w-full py-2 px-3 min-h-11 text-[#c9cee8] hover:text-white hover:bg-white/5 font-semibold text-xs rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full py-2 px-3 min-h-11 text-[#BFD3C0] hover:text-white hover:bg-white/5 font-semibold text-xs rounded-lg transition-all flex items-center justify-center gap-2 cursor-pointer"
             aria-label="Back to home page"
           >
             <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />

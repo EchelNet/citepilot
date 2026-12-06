@@ -107,7 +107,7 @@ export default function HistoryPanel({ onLoadAudit, onOpenAuth }: HistoryPanelPr
         aria-labelledby="history-signed-out-heading"
         className="bg-[#ffffff] rounded-lg border border-[#d9cfb8] p-8 text-center max-w-2xl mx-auto shadow-none"
       >
-        <div className="w-14 h-14 rounded-lg bg-[#e7e9f5] text-[#2c3e8c] flex items-center justify-center mx-auto mb-4">
+        <div className="w-14 h-14 rounded-lg bg-[#E7F0EC] text-[#1E5E4B] flex items-center justify-center mx-auto mb-4">
           <History className="w-7 h-7" aria-hidden="true" />
         </div>
         <h2
@@ -122,7 +122,7 @@ export default function HistoryPanel({ onLoadAudit, onOpenAuth }: HistoryPanelPr
         </p>
         <button
           onClick={onOpenAuth}
-          className="px-6 py-2.5 min-h-11 bg-[#2c3e8c] hover:bg-[#24357a] text-white font-semibold text-sm rounded-lg shadow-none transition-all cursor-pointer inline-flex items-center gap-2"
+          className="px-6 py-2.5 min-h-11 bg-[#1E5E4B] hover:bg-[#174A3B] text-white font-semibold text-sm rounded-lg shadow-none transition-all cursor-pointer inline-flex items-center gap-2"
         >
           <Sparkles className="w-4 h-4" aria-hidden="true" />
           Sign in / create account
@@ -139,7 +139,7 @@ export default function HistoryPanel({ onLoadAudit, onOpenAuth }: HistoryPanelPr
         aria-live="polite"
       >
         <Loader2
-          className="w-6 h-6 animate-spin motion-reduce:animate-none text-[#2c3e8c] mx-auto mb-3"
+          className="w-6 h-6 animate-spin motion-reduce:animate-none text-[#1E5E4B] mx-auto mb-3"
           aria-hidden="true"
         />
         <p className="text-sm text-[#5c5344]">Loading your past manuscript audits…</p>
@@ -169,7 +169,7 @@ export default function HistoryPanel({ onLoadAudit, onOpenAuth }: HistoryPanelPr
             setLoadError(null);
             setReloadToken((token) => token + 1);
           }}
-          className="px-5 py-2.5 min-h-11 bg-[#2c3e8c] hover:bg-[#24357a] text-white font-semibold text-sm rounded-lg cursor-pointer"
+          className="px-5 py-2.5 min-h-11 bg-[#1E5E4B] hover:bg-[#174A3B] text-white font-semibold text-sm rounded-lg cursor-pointer"
         >
           Try again
         </button>
@@ -247,7 +247,7 @@ export default function HistoryPanel({ onLoadAudit, onOpenAuth }: HistoryPanelPr
                 <div>
                   <div className="flex items-start justify-between gap-2 mb-2">
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-8 h-8 rounded-lg bg-[#e7e9f5] text-[#2c3e8c] flex items-center justify-center shrink-0">
+                      <div className="w-8 h-8 rounded-lg bg-[#E7F0EC] text-[#1E5E4B] flex items-center justify-center shrink-0">
                         <FileText className="w-4 h-4" aria-hidden="true" />
                       </div>
                       <div className="min-w-0">
@@ -310,7 +310,7 @@ export default function HistoryPanel({ onLoadAudit, onOpenAuth }: HistoryPanelPr
                   <button
                     type="button"
                     onClick={() => onLoadAudit(audit)}
-                    className="inline-flex items-center gap-1 min-h-11 px-3 text-xs font-bold text-[#2c3e8c] hover:underline rounded-lg cursor-pointer"
+                    className="inline-flex items-center gap-1 min-h-11 px-3 text-xs font-bold text-[#1E5E4B] hover:underline rounded-lg cursor-pointer"
                     aria-label={`Load audit report for ${audit.document_name}`}
                   >
                     Load report <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />

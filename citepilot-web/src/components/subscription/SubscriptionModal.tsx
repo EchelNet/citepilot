@@ -38,19 +38,19 @@ export default function SubscriptionModal({ isOpen, onClose }: SubscriptionModal
     >
       {subscribed ? (
         <div className="text-center py-4">
-          <div className="w-16 h-16 rounded-full bg-[#e7e9f5] border border-[#c9cee8] flex items-center justify-center mx-auto mb-4">
-            <CheckCircle2 className="w-8 h-8 text-[#2c3e8c]" aria-hidden="true" />
+          <div className="w-16 h-16 rounded-full bg-[#E7F0EC] border border-[#BFD3C0] flex items-center justify-center mx-auto mb-4">
+            <CheckCircle2 className="w-8 h-8 text-[#1E5E4B]" aria-hidden="true" />
           </div>
           <button
             onClick={onClose}
-            className="w-full py-2.5 px-4 bg-[#2c3e8c] hover:bg-[#24357a] text-white text-sm font-semibold rounded-lg shadow-none cursor-pointer"
+            className="w-full py-2.5 px-4 bg-[#1E5E4B] hover:bg-[#174A3B] text-white text-sm font-semibold rounded-lg shadow-none cursor-pointer"
           >
             Start auditing
           </button>
         </div>
       ) : (
         <>
-          <p className="inline-block px-3 py-1 rounded-[4px] bg-[#e7e9f5] text-[#2c3e8c] border border-[#c9cee8] font-bold text-xs uppercase tracking-wider mb-4 font-mono">
+          <p className="inline-block px-3 py-1 rounded-[4px] bg-[#E7F0EC] text-[#1E5E4B] border border-[#BFD3C0] font-bold text-xs uppercase tracking-wider mb-4 font-mono">
             CitePilot Professional — $12.99/month
           </p>
 
@@ -63,7 +63,7 @@ export default function SubscriptionModal({ isOpen, onClose }: SubscriptionModal
               "Email support",
             ].map((feature) => (
               <li key={feature} className="flex items-center gap-2 text-[#221d16]">
-                <CheckCircle2 className="w-4 h-4 text-[#2c3e8c] flex-none" aria-hidden="true" />
+                <CheckCircle2 className="w-4 h-4 text-[#1E5E4B] flex-none" aria-hidden="true" />
                 <span>{feature}</span>
               </li>
             ))}

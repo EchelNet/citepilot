@@ -34,7 +34,7 @@ const TONE_STYLES: Record<
   { wrapper: string; icon: string; Icon: typeof CheckCircle2 }
 > = {
   neutral: { wrapper: "bg-[#faf6ec]", icon: "text-[#5c5344]", Icon: CircleDashed },
-  info: { wrapper: "bg-[#e7e9f5]", icon: "text-[#2c3e8c]", Icon: Loader2 },
+  info: { wrapper: "bg-[#E7F0EC]", icon: "text-[#1E5E4B]", Icon: Loader2 },
   success: { wrapper: "bg-[#dee8dd]", icon: "text-[#3b6647]", Icon: CheckCircle2 },
   warning: { wrapper: "bg-[#f1e4c8]", icon: "text-[#7a530c]", Icon: AlertTriangle },
   error: { wrapper: "bg-[#f3dcd6]", icon: "text-[#a32b21]", Icon: AlertOctagon },

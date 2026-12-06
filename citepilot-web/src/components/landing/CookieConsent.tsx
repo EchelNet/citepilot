@@ -130,7 +130,7 @@ export default function CookieConsent() {
     >
       <div className="flex items-start justify-between gap-3 mb-2.5">
         <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded-[6px] bg-[#e7e9f5] text-[#2c3e8c] border border-[#c9cee8] flex items-center justify-center flex-none">
+          <div className="w-6 h-6 rounded-[6px] bg-[#E7F0EC] text-[#1E5E4B] border border-[#BFD3C0] flex items-center justify-center flex-none">
             <Shield className="w-3.5 h-3.5" aria-hidden="true" />
           </div>
           <h3 className="font-display font-bold text-sm sm:text-base text-[#221d16] tracking-tight">
@@ -153,11 +153,11 @@ export default function CookieConsent() {
         We use essential cookies to maintain session integrity and anonymized telemetry to improve
         citation retrieval accuracy. We never sell academic manuscript data or train generative
         models on unpublished manuscripts. Compliant with GDPR, CCPA, and FERPA standards.{" "}
-        <Link href="/cookie-policy" className="text-[#2c3e8c] hover:underline font-medium">
+        <Link href="/cookie-policy" className="text-[#1E5E4B] hover:underline font-medium">
           Cookie Policy
         </Link>{" "}
         and{" "}
-        <Link href="/privacy" className="text-[#2c3e8c] hover:underline font-medium">
+        <Link href="/privacy" className="text-[#1E5E4B] hover:underline font-medium">
           Privacy Policy
         </Link>
         .
@@ -198,7 +198,7 @@ export default function CookieConsent() {
                 className="sr-only peer"
                 data-testid="cookie-toggle-performance"
               />
-              <div className="w-9 h-5 bg-[#d9cfb8] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#2c3e8c]"></div>
+              <div className="w-9 h-5 bg-[#d9cfb8] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#1E5E4B]"></div>
             </label>
           </div>
 
@@ -218,7 +218,7 @@ export default function CookieConsent() {
                 className="sr-only peer"
                 data-testid="cookie-toggle-preferences"
               />
-              <div className="w-9 h-5 bg-[#d9cfb8] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#2c3e8c]"></div>
+              <div className="w-9 h-5 bg-[#d9cfb8] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#1E5E4B]"></div>
             </label>
           </div>
         </div>

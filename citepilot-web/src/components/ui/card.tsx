@@ -11,7 +11,7 @@ const CARD_VARIANTS: Record<string, string> = {
   paper: "bg-[#ffffff] border border-[#d9cfb8] text-[#221d16]",
   cloud: "bg-[#faf6ec] border border-[#d9cfb8] text-[#221d16]",
   dark: "bg-[#221d16] border border-white/15 text-white",
-  teal: "bg-[#24357a] border border-white/20 text-white",
+  teal: "bg-[#174A3B] border border-white/20 text-white",
   outlined: "bg-transparent border border-[#d9cfb8] text-[#221d16]",
   interactive: "bg-[#ffffff] border border-[#d9cfb8] text-[#221d16] hover:border-[#d9cfb8] transition-colors cursor-pointer",
 };

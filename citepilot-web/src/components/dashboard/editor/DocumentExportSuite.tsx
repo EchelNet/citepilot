@@ -29,7 +29,7 @@ const ExportStatusLine = ({ state }: { state: ExportState }) =>
   state.status === "idle" ? null : (
     <p
       className={`mt-1.5 text-[11px] font-semibold flex items-center gap-1 ${
-        state.status === "success" ? "text-[#2c3e8c]" : "text-[#a32b21]"
+        state.status === "success" ? "text-[#1E5E4B]" : "text-[#a32b21]"
       }`}
     >
       {state.status === "success" ? (
@@ -172,12 +172,12 @@ export const DocumentExportSuite: React.FC<DocumentExportSuiteProps> = ({
           data-testid="copy-manuscript-btn"
           onClick={handleCopyCleanManuscript}
           disabled={!hasText}
-          className="min-h-11 text-xs font-bold px-3 py-1.5 rounded-md border border-[#8f836c] hover:border-[#2c3e8c] hover:text-[#2c3e8c] bg-white transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+          className="min-h-11 text-xs font-bold px-3 py-1.5 rounded-md border border-[#8f836c] hover:border-[#1E5E4B] hover:text-[#1E5E4B] bg-white transition-all flex items-center gap-1.5 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {copied ? (
             <>
-              <Check className="w-3.5 h-3.5 text-[#2c3e8c]" aria-hidden="true" />
-              <span className="text-[#2c3e8c]">Copied to clipboard</span>
+              <Check className="w-3.5 h-3.5 text-[#1E5E4B]" aria-hidden="true" />
+              <span className="text-[#1E5E4B]">Copied to clipboard</span>
             </>
           ) : (
             <>
@@ -223,16 +223,16 @@ export const DocumentExportSuite: React.FC<DocumentExportSuiteProps> = ({
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-3 pt-1">
         {/* Plain manuscript export */}
-        <div className="border-2 border-[#2c3e8c]/40 hover:border-[#2c3e8c] bg-[#faf6ec] rounded-lg p-4 flex flex-col justify-between transition-all">
+        <div className="border-2 border-[#1E5E4B]/40 hover:border-[#1E5E4B] bg-[#faf6ec] rounded-lg p-4 flex flex-col justify-between transition-all">
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#2c3e8c]/10 text-[#2c3e8c] border border-[#2c3e8c]/20">
+              <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#1E5E4B]/10 text-[#1E5E4B] border border-[#1E5E4B]/20">
                 No findings
               </span>
               <span className="text-[10px] font-mono font-bold text-[#5c5344]">DOCX</span>
             </div>
             <h4 className="text-xs font-bold text-[#221d16] flex items-center gap-1.5">
-              <Sparkles className="w-3.5 h-3.5 text-[#2c3e8c]" aria-hidden="true" />
+              <Sparkles className="w-3.5 h-3.5 text-[#1E5E4B]" aria-hidden="true" />
               Clean manuscript
             </h4>
             <p className="text-[11px] text-[#5c5344] leading-normal">
@@ -248,7 +248,7 @@ export const DocumentExportSuite: React.FC<DocumentExportSuiteProps> = ({
               onClick={handleDownloadCleanDocx}
               disabled={cleanDocxState.status === "loading" || !hasText}
               aria-describedby={!hasText ? "export-clean-unavailable" : undefined}
-              className="w-full min-h-11 bg-[#2c3e8c] hover:bg-[#24357a] text-white text-xs font-bold py-2 px-3 rounded-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full min-h-11 bg-[#1E5E4B] hover:bg-[#174A3B] text-white text-xs font-bold py-2 px-3 rounded-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Download className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
@@ -267,7 +267,7 @@ export const DocumentExportSuite: React.FC<DocumentExportSuiteProps> = ({
         </div>
 
         {/* Annotated export */}
-        <div className="border border-[#d9cfb8] hover:border-[#2c3e8c]/40 bg-[#ffffff] rounded-lg p-4 flex flex-col justify-between transition-all">
+        <div className="border border-[#d9cfb8] hover:border-[#1E5E4B]/40 bg-[#ffffff] rounded-lg p-4 flex flex-col justify-between transition-all">
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#f1ebdc] text-[#5c5344]">
@@ -305,7 +305,7 @@ export const DocumentExportSuite: React.FC<DocumentExportSuiteProps> = ({
         </div>
 
         {/* PDF report */}
-        <div className="border border-[#d9cfb8] hover:border-[#2c3e8c]/40 bg-[#ffffff] rounded-lg p-4 flex flex-col justify-between transition-all">
+        <div className="border border-[#d9cfb8] hover:border-[#1E5E4B]/40 bg-[#ffffff] rounded-lg p-4 flex flex-col justify-between transition-all">
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full bg-[#f1ebdc] text-[#5c5344]">

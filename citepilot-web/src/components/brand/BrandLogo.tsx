@@ -45,8 +45,8 @@ export default function BrandLogo({
       <span
         className={`${iconSize} rounded-full border flex items-center justify-center flex-none font-black shadow-none transition-transform hover:scale-105 ${
           isDark
-            ? "border-[#2c3e8c] bg-[#2c3e8c]/20 text-[#c9cee8]"
-            : "border-[#c9cee8] bg-[#e7e9f5] text-[#2c3e8c]"
+            ? "border-[#1E5E4B] bg-[#1E5E4B]/20 text-[#BFD3C0]"
+            : "border-[#BFD3C0] bg-[#E7F0EC] text-[#1E5E4B]"
         }`}
         aria-hidden="true"
       >

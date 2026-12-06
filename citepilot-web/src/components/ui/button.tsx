@@ -38,9 +38,9 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 const variantStyles: Record<string, string> = {
   // Primary Teal Filled
   primary:
-    "bg-[#2c3e8c] text-white border border-[#2c3e8c] hover:bg-[#24357a] hover:border-[#24357a] active:bg-[#1b2a66] active:border-[#1b2a66] focus-visible:ring-[#2c3e8c] focus-visible:ring-offset-white font-bold",
+    "bg-[#1E5E4B] text-white border border-[#1E5E4B] hover:bg-[#174A3B] hover:border-[#174A3B] active:bg-[#123A2F] active:border-[#123A2F] focus-visible:ring-[#1E5E4B] focus-visible:ring-offset-white font-bold",
   "primary-teal":
-    "bg-[#2c3e8c] text-white border border-[#2c3e8c] hover:bg-[#24357a] hover:border-[#24357a] active:bg-[#1b2a66] active:border-[#1b2a66] focus-visible:ring-[#2c3e8c] focus-visible:ring-offset-white font-bold",
+    "bg-[#1E5E4B] text-white border border-[#1E5E4B] hover:bg-[#174A3B] hover:border-[#174A3B] active:bg-[#123A2F] active:border-[#123A2F] focus-visible:ring-[#1E5E4B] focus-visible:ring-offset-white font-bold",
 
   // Secondary Dark Outlined
   secondary:
@@ -50,9 +50,9 @@ const variantStyles: Record<string, string> = {
 
   // Ghost White Outlined (for teal / dark backgrounds)
   "ghost-white":
-    "bg-transparent text-white border border-white/80 hover:bg-white/15 hover:border-white hover:text-white active:bg-white/25 active:border-white focus-visible:ring-white focus-visible:ring-offset-[#2c3e8c] font-semibold",
+    "bg-transparent text-white border border-white/80 hover:bg-white/15 hover:border-white hover:text-white active:bg-white/25 active:border-white focus-visible:ring-white focus-visible:ring-offset-[#1E5E4B] font-semibold",
   ghostWhite:
-    "bg-transparent text-white border border-white/80 hover:bg-white/15 hover:border-white hover:text-white active:bg-white/25 active:border-white focus-visible:ring-white focus-visible:ring-offset-[#2c3e8c] font-semibold",
+    "bg-transparent text-white border border-white/80 hover:bg-white/15 hover:border-white hover:text-white active:bg-white/25 active:border-white focus-visible:ring-white focus-visible:ring-offset-[#1E5E4B] font-semibold",
 
   // Subdued Ghost (tertiary / subtle actions)
   subdued:

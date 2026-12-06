@@ -45,10 +45,10 @@ const CATEGORY_STYLES: Record<
     badgeLabel: "Claim",
   },
   reference: {
-    base: "border-b-2 border-[#2c3e8c] bg-[#2c3e8c]/10 text-[#2c3e8c]",
-    selected: "bg-[#2c3e8c]/25 border-b-[3px] border-[#24357a] ring-2 ring-[#2c3e8c]/40",
-    hover: "bg-[#2c3e8c]/20",
-    dot: "bg-[#2c3e8c]",
+    base: "border-b-2 border-[#1E5E4B] bg-[#1E5E4B]/10 text-[#1E5E4B]",
+    selected: "bg-[#1E5E4B]/25 border-b-[3px] border-[#174A3B] ring-2 ring-[#1E5E4B]/40",
+    hover: "bg-[#1E5E4B]/20",
+    dot: "bg-[#1E5E4B]",
     badgeLabel: "Reference",
   },
 };

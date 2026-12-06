@@ -89,7 +89,7 @@ export const ManuscriptEditorWorkspace: React.FC<ManuscriptEditorWorkspaceProps>
               className={[
                 "h-11 px-3 text-xs font-bold rounded-lg border shadow-none flex items-center gap-1.5 transition-colors cursor-pointer select-none",
                 isCustomTyping
-                  ? "bg-[#ffffff] text-[#2c3e8c] border-[#2c3e8c]"
+                  ? "bg-[#ffffff] text-[#1E5E4B] border-[#1E5E4B]"
                   : "text-[#5c5344] hover:text-[#221d16] border-[#8f836c] bg-[#ffffff] hover:bg-[#d9cfb8]",
               ].join(" ")}
             >

@@ -96,7 +96,7 @@ export default function AuthModal({
       bodyClassName="p-6 sm:p-8"
     >
       <div className="text-center mb-5">
-        <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-[#e7e9f5] text-[#2c3e8c]">
+        <div className="inline-flex items-center justify-center w-12 h-12 rounded-lg bg-[#E7F0EC] text-[#1E5E4B]">
           <Sparkles className="w-6 h-6" aria-hidden="true" />
         </div>
       </div>
@@ -115,9 +115,9 @@ export default function AuthModal({
         {successMsg && (
           <div
             role="status"
-            className="mb-4 p-3 bg-[#e7e9f5] border border-[#c9cee8] text-[#2c3e8c] text-sm rounded-lg flex items-start gap-2"
+            className="mb-4 p-3 bg-[#E7F0EC] border border-[#BFD3C0] text-[#1E5E4B] text-sm rounded-lg flex items-start gap-2"
           >
-            <CheckCircle2 className="w-5 h-5 shrink-0 text-[#2c3e8c] mt-0.5" aria-hidden="true" />
+            <CheckCircle2 className="w-5 h-5 shrink-0 text-[#1E5E4B] mt-0.5" aria-hidden="true" />
             <span>{successMsg}</span>
           </div>
         )}
@@ -145,7 +145,7 @@ export default function AuthModal({
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 placeholder="Dr. Eleanor Vance"
-                className="w-full pl-10 pr-4 py-2.5 bg-[#ffffff] border border-[#8f836c] rounded-lg text-sm text-[#221d16] focus:outline-none focus:ring-2 focus:ring-[#2c3e8c] focus:border-transparent transition-all"
+                className="w-full pl-10 pr-4 py-2.5 bg-[#ffffff] border border-[#8f836c] rounded-lg text-sm text-[#221d16] focus:outline-none focus:ring-2 focus:ring-[#1E5E4B] focus:border-transparent transition-all"
               />
             </div>
           </div>
@@ -171,7 +171,7 @@ export default function AuthModal({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="eleanor.vance@university.edu"
-              className="w-full pl-10 pr-4 py-2.5 bg-[#ffffff] border border-[#8f836c] rounded-lg text-sm text-[#221d16] focus:outline-none focus:ring-2 focus:ring-[#2c3e8c] focus:border-transparent transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#ffffff] border border-[#8f836c] rounded-lg text-sm text-[#221d16] focus:outline-none focus:ring-2 focus:ring-[#1E5E4B] focus:border-transparent transition-all"
             />
           </div>
         </div>
@@ -197,7 +197,7 @@ export default function AuthModal({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="At least 6 characters"
-              className="w-full pl-10 pr-4 py-2.5 bg-[#ffffff] border border-[#8f836c] rounded-lg text-sm text-[#221d16] focus:outline-none focus:ring-2 focus:ring-[#2c3e8c] focus:border-transparent transition-all"
+              className="w-full pl-10 pr-4 py-2.5 bg-[#ffffff] border border-[#8f836c] rounded-lg text-sm text-[#221d16] focus:outline-none focus:ring-2 focus:ring-[#1E5E4B] focus:border-transparent transition-all"
             />
           </div>
         </div>
@@ -205,7 +205,7 @@ export default function AuthModal({
         <button
           type="submit"
           disabled={loading || oauthLoading}
-          className="w-full py-2.5 px-4 bg-[#2c3e8c] hover:bg-[#24357a] text-white text-sm font-semibold rounded-lg shadow-none flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
+          className="w-full py-2.5 px-4 bg-[#1E5E4B] hover:bg-[#174A3B] text-white text-sm font-semibold rounded-lg shadow-none flex items-center justify-center gap-2 transition-all disabled:opacity-50 cursor-pointer"
         >
           {loading ? (
             <Loader2 className="w-4 h-4 animate-spin motion-reduce:animate-none" aria-hidden="true" />
@@ -272,7 +272,7 @@ export default function AuthModal({
                 setErrorMsg(null);
                 setSuccessMsg(null);
               }}
-              className="text-[#2c3e8c] font-bold hover:underline cursor-pointer"
+              className="text-[#1E5E4B] font-bold hover:underline cursor-pointer"
             >
               Sign in
             </button>
@@ -287,7 +287,7 @@ export default function AuthModal({
                 setErrorMsg(null);
                 setSuccessMsg(null);
               }}
-              className="text-[#2c3e8c] font-bold hover:underline cursor-pointer"
+              className="text-[#1E5E4B] font-bold hover:underline cursor-pointer"
             >
               Create one now
             </button>

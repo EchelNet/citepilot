@@ -41,7 +41,7 @@ const SEVERITY_ORDER: Record<EditorSuggestion["severity"], number> = {
 const SEVERITY_STYLES: Record<EditorSuggestion["severity"], string> = {
   high: "bg-[#f3dcd6] text-[#a32b21] border-[#ddb3aa]",
   medium: "bg-[#f1e4c8] text-[#7a530c] border-[#ecd9a8]",
-  low: "bg-[#e7e9f5] text-[#2c3e8c] border-[#c9cee8]",
+  low: "bg-[#E7F0EC] text-[#1E5E4B] border-[#BFD3C0]",
 };
 
 export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
@@ -75,7 +75,7 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
           <button
             type="button"
             onClick={onAcceptAllStyle}
-            className="text-xs font-semibold text-[#2c3e8c] hover:underline min-h-11 px-2 rounded-lg cursor-pointer"
+            className="text-xs font-semibold text-[#1E5E4B] hover:underline min-h-11 px-2 rounded-lg cursor-pointer"
           >
             Accept all {styleCount} style fixes
           </button>
@@ -97,7 +97,7 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
       ) : selectedSuggestion && selectedSuggestion.status === "active" ? (
         <div
           data-testid="selected-suggestion-card"
-          className="border border-[#2c3e8c] bg-[#faf6ec] rounded-lg p-4 space-y-3.5 transition-all"
+          className="border border-[#1E5E4B] bg-[#faf6ec] rounded-lg p-4 space-y-3.5 transition-all"
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
@@ -140,7 +140,7 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
                 {selectedSuggestion.original}
               </span>
             </div>
-            <div className="flex items-start gap-2 text-[#2c3e8c] bg-[#e7e9f5]/60 p-1 rounded">
+            <div className="flex items-start gap-2 text-[#1E5E4B] bg-[#E7F0EC]/60 p-1 rounded">
               <span className="font-bold select-none" aria-hidden="true">+</span>
               <span className="font-semibold break-all">
                 <span className="sr-only">Replace with: </span>
@@ -151,13 +151,13 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
 
           {selectedSuggestion.metadata?.crossrefVerified && (
             <div className="px-2.5 py-2 bg-[#faf6ec] border border-[#d9cfb8] rounded-md text-[11px] font-mono flex flex-wrap items-center justify-between gap-2 text-[#5c5344]">
-              <span className="inline-flex items-center gap-1 text-[#2c3e8c] font-bold">
+              <span className="inline-flex items-center gap-1 text-[#1E5E4B] font-bold">
                 <ShieldCheck className="w-3.5 h-3.5" aria-hidden="true" />
                 <span>Verified via DOI</span>
               </span>
 
               {selectedSuggestion.metadata.doi && (
-                <span className="text-[#2c3e8c] flex items-center gap-1 truncate max-w-[200px]">
+                <span className="text-[#1E5E4B] flex items-center gap-1 truncate max-w-[200px]">
                   <span>doi:{selectedSuggestion.metadata.doi}</span>
                 </span>
               )}
@@ -166,7 +166,7 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
 
           {selectedSuggestion.educationalContext && (
             <div className="flex items-start gap-2 p-2 bg-[#faf6ec] border border-[#d9cfb8] rounded-md text-[11px] text-[#5c5344]">
-              <BookOpen className="w-3.5 h-3.5 text-[#2c3e8c] shrink-0 mt-0.5" aria-hidden="true" />
+              <BookOpen className="w-3.5 h-3.5 text-[#1E5E4B] shrink-0 mt-0.5" aria-hidden="true" />
               <p className="leading-snug">{selectedSuggestion.educationalContext}</p>
             </div>
           )}
@@ -176,7 +176,7 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
               type="button"
               data-testid="accept-suggestion-button"
               onClick={() => onAcceptSuggestion(selectedSuggestion.id)}
-              className="flex-1 min-h-11 bg-[#2c3e8c] hover:bg-[#24357a] text-white text-xs font-bold py-2 px-3 rounded-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              className="flex-1 min-h-11 bg-[#1E5E4B] hover:bg-[#174A3B] text-white text-xs font-bold py-2 px-3 rounded-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
               <Check className="w-3.5 h-3.5" aria-hidden="true" />
               <span>
@@ -204,7 +204,7 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
           className="bg-[#faf6ec] border border-[#d9cfb8] rounded-lg p-6 shadow-none text-center flex flex-col items-center justify-center min-h-[160px] transition-all"
         >
           <div className="w-10 h-10 rounded-lg bg-[#d9cfb8] flex items-center justify-center mb-3">
-            <Sparkles className="w-5 h-5 text-[#2c3e8c]" aria-hidden="true" />
+            <Sparkles className="w-5 h-5 text-[#1E5E4B]" aria-hidden="true" />
           </div>
           <h4 className="text-sm font-bold text-[#14181f] mb-1">No finding selected</h4>
           <p className="text-xs text-[#5c5344] max-w-xs leading-relaxed">
@@ -221,7 +221,7 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
         >
           {ordered.length === 0 ? (
             <li className="text-center py-8 px-4 bg-[#faf6ec] border border-dashed border-[#8f836c] rounded-lg">
-              <CheckCircle2 className="w-8 h-8 text-[#2c3e8c] mx-auto mb-2" aria-hidden="true" />
+              <CheckCircle2 className="w-8 h-8 text-[#1E5E4B] mx-auto mb-2" aria-hidden="true" />
               <p className="text-xs font-bold text-[#221d16]">No open findings</p>
               <p className="text-[11px] text-[#5c5344] mt-0.5">
                 {activeSuggestions.length === 0
@@ -239,8 +239,8 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
                   data-testid={`suggestion-item-${suggestion.id}`}
                   className={`rounded-lg border transition-all flex items-stretch gap-1 ${
                     isSelected
-                      ? "border-[#2c3e8c] bg-[#e7e9f5]/30"
-                      : "border-[#d9cfb8] bg-[#ffffff] hover:border-[#2c3e8c]/60 hover:bg-[#faf6ec]"
+                      ? "border-[#1E5E4B] bg-[#E7F0EC]/30"
+                      : "border-[#d9cfb8] bg-[#ffffff] hover:border-[#1E5E4B]/60 hover:bg-[#faf6ec]"
                   }`}
                 >
                   <button
@@ -275,7 +275,7 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
                       type="button"
                       aria-label={`Apply fix for ${suggestion.title}`}
                       onClick={() => onAcceptSuggestion(suggestion.id)}
-                      className="p-2 min-w-11 min-h-11 flex items-center justify-center bg-[#2c3e8c]/10 hover:bg-[#2c3e8c] text-[#2c3e8c] hover:text-white rounded-md transition-colors cursor-pointer"
+                      className="p-2 min-w-11 min-h-11 flex items-center justify-center bg-[#1E5E4B]/10 hover:bg-[#1E5E4B] text-[#1E5E4B] hover:text-white rounded-md transition-colors cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" aria-hidden="true" />
                     </button>

@@ -272,7 +272,7 @@ export default function DashboardView() {
           : CheckCircle2;
 
   return (
-    <div className="dash-body bg-[#f1ebdc] text-[#221d16] min-h-screen selection:bg-[#e7e9f5] selection:text-[#2c3e8c] font-sans">
+    <div className="dash-body bg-[#f1ebdc] text-[#221d16] min-h-screen selection:bg-[#E7F0EC] selection:text-[#1E5E4B] font-sans">
       <a href="#main-content" className="skip-link">
         Skip to main content
       </a>
@@ -325,7 +325,7 @@ export default function DashboardView() {
                     : summary.tone === "success"
                       ? "bg-[#dee8dd] border-[#bfd3c0] text-[#2f5339]"
                       : summary.tone === "info"
-                        ? "bg-[#e7e9f5] border-[#c9cee8] text-[#24357a]"
+                        ? "bg-[#E7F0EC] border-[#BFD3C0] text-[#174A3B]"
                         : "bg-[#faf6ec] border-[#d9cfb8] text-[#5c5344]"
               }`}
             >
@@ -371,7 +371,7 @@ export default function DashboardView() {
                     setLegacyAudit(null);
                     setShowInput(true);
                   }}
-                  className="min-h-11 px-4 rounded-lg bg-[#2c3e8c] hover:bg-[#24357a] text-white text-xs font-bold cursor-pointer"
+                  className="min-h-11 px-4 rounded-lg bg-[#1E5E4B] hover:bg-[#174A3B] text-white text-xs font-bold cursor-pointer"
                 >
                   Add the manuscript
                 </button>
@@ -395,7 +395,7 @@ export default function DashboardView() {
                     <button
                       type="button"
                       onClick={() => setShowInput(false)}
-                      className="text-xs font-bold text-[#2c3e8c] underline min-h-11 px-2 rounded-lg cursor-pointer"
+                      className="text-xs font-bold text-[#1E5E4B] underline min-h-11 px-2 rounded-lg cursor-pointer"
                     >
                       Hide input and review the document
                     </button>
@@ -408,7 +408,7 @@ export default function DashboardView() {
                   <button
                     type="button"
                     onClick={() => setShowInput(true)}
-                    className="text-xs font-bold text-[#2c3e8c] underline min-h-11 px-2 rounded-lg cursor-pointer"
+                    className="text-xs font-bold text-[#1E5E4B] underline min-h-11 px-2 rounded-lg cursor-pointer"
                   >
                     Add or replace document
                   </button>
@@ -478,7 +478,7 @@ export default function DashboardView() {
         role="status"
         aria-live="polite"
       >
-        <CheckCircle2 className="w-4 h-4 text-[#2c3e8c] flex-none" aria-hidden="true" />
+        <CheckCircle2 className="w-4 h-4 text-[#1E5E4B] flex-none" aria-hidden="true" />
         <span>{toastMsg}</span>
       </div>
 
@@ -516,7 +516,7 @@ export default function DashboardView() {
                 closeErrorModal();
                 void retry();
               }}
-              className="min-h-11 px-4 rounded-lg bg-[#2c3e8c] hover:bg-[#24357a] text-white text-xs font-bold cursor-pointer"
+              className="min-h-11 px-4 rounded-lg bg-[#1E5E4B] hover:bg-[#174A3B] text-white text-xs font-bold cursor-pointer"
             >
               Retry audit
             </button>

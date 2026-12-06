@@ -198,7 +198,7 @@ export default function Header() {
         {/* Brand Logo */}
         <Link
           href="/"
-          className="inline-flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c3e8c] rounded-lg"
+          className="inline-flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5E4B] rounded-lg"
           aria-label="CitePilot Home"
           data-testid="header-logo"
         >
@@ -227,7 +227,7 @@ export default function Header() {
                   aria-expanded={isOpen}
                   aria-haspopup="true"
                   data-testid={`nav-trigger-${category.id}`}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-[14px] font-semibold rounded-lg min-h-[44px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c3e8c] cursor-pointer ${
+                  className={`inline-flex items-center gap-1.5 px-3 py-2 text-[14px] font-semibold rounded-lg min-h-[44px] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5E4B] cursor-pointer ${
                     isOpen
                       ? "text-[#221d16] bg-[#faf6ec]"
                       : "text-[#5c5344] hover:text-[#221d16] hover:bg-[#faf6ec]"
@@ -260,11 +260,11 @@ export default function Header() {
                           className="group p-2.5 rounded-lg hover:bg-[#faf6ec] transition-colors flex flex-col gap-0.5 text-left no-underline"
                         >
                           <div className="flex items-center justify-between">
-                            <span className="text-[13px] font-bold text-[#221d16] group-hover:text-[#2c3e8c] transition-colors">
+                            <span className="text-[13px] font-bold text-[#221d16] group-hover:text-[#1E5E4B] transition-colors">
                               {item.title}
                             </span>
                             {item.badge && (
-                              <span className="px-1.5 py-0.5 rounded-[4px] text-[10px] font-mono font-bold bg-[#e7e9f5] text-[#2c3e8c] border border-[#c9cee8]">
+                              <span className="px-1.5 py-0.5 rounded-[4px] text-[10px] font-mono font-bold bg-[#E7F0EC] text-[#1E5E4B] border border-[#BFD3C0]">
                                 {item.badge}
                               </span>
                             )}
@@ -315,7 +315,7 @@ export default function Header() {
             aria-expanded={mobileMenuOpen}
             aria-label="Toggle navigation menu"
             data-testid="header-mobile-toggle"
-            className="h-10 w-10 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-[#d9cfb8] bg-[#ffffff] text-[#221d16] hover:bg-[#faf6ec] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#2c3e8c] cursor-pointer"
+            className="h-10 w-10 min-h-[44px] min-w-[44px] flex items-center justify-center rounded-lg border border-[#d9cfb8] bg-[#ffffff] text-[#221d16] hover:bg-[#faf6ec] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#1E5E4B] cursor-pointer"
           >
             {mobileMenuOpen ? (
               <X className="w-5 h-5" aria-hidden="true" />

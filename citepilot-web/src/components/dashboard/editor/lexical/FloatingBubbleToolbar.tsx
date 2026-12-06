@@ -113,7 +113,7 @@ export function FloatingBubbleToolbar({ onInspectSelection }: FloatingBubbleTool
         }}
         className={[
           "p-1.5 rounded hover:bg-neutral-800 transition-colors cursor-pointer",
-          isBold ? "bg-neutral-800 text-[#2c3e8c]" : "text-neutral-300",
+          isBold ? "bg-neutral-800 text-[#1E5E4B]" : "text-neutral-300",
         ].join(" ")}
       >
         <Bold className="w-3.5 h-3.5" />
@@ -128,7 +128,7 @@ export function FloatingBubbleToolbar({ onInspectSelection }: FloatingBubbleTool
         }}
         className={[
           "p-1.5 rounded hover:bg-neutral-800 transition-colors cursor-pointer",
-          isItalic ? "bg-neutral-800 text-[#2c3e8c]" : "text-neutral-300",
+          isItalic ? "bg-neutral-800 text-[#1E5E4B]" : "text-neutral-300",
         ].join(" ")}
       >
         <Italic className="w-3.5 h-3.5" />
@@ -143,7 +143,7 @@ export function FloatingBubbleToolbar({ onInspectSelection }: FloatingBubbleTool
         }}
         className={[
           "p-1.5 rounded hover:bg-neutral-800 transition-colors cursor-pointer",
-          isCode ? "bg-neutral-800 text-[#2c3e8c]" : "text-neutral-300",
+          isCode ? "bg-neutral-800 text-[#1E5E4B]" : "text-neutral-300",
         ].join(" ")}
       >
         <Code className="w-3.5 h-3.5" />
@@ -171,7 +171,7 @@ export function FloatingBubbleToolbar({ onInspectSelection }: FloatingBubbleTool
               e.preventDefault();
               onInspectSelection(selectedText);
             }}
-            className="flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded bg-[#2c3e8c]/30 text-[#6b7fc4] hover:bg-[#2c3e8c]/50 transition-colors cursor-pointer"
+            className="flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded bg-[#1E5E4B]/30 text-[#6b7fc4] hover:bg-[#1E5E4B]/50 transition-colors cursor-pointer"
           >
             <Sparkles className="w-3 h-3" />
             <span>Audit Selection</span>
