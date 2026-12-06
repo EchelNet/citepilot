@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Caveat, Courier_Prime, Inter, JetBrains_Mono, Manrope } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import { AuthProvider } from "@/lib/auth/AuthContext";
 import "./globals.css";
 
@@ -74,6 +75,7 @@ export default function RootLayout({
           </div>
         </noscript>
         <AuthProvider>{children}</AuthProvider>
+        <Analytics />
       </body>
     </html>
   );
