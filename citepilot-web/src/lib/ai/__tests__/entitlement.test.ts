@@ -1,22 +1,19 @@
 import { describe, it, expect } from "vitest";
-import { checkWordLimit, entitlementForTier } from "@/lib/ai/entitlement";
+import { checkWordLimit, entitlementForTier, subscriptionIsCurrent } from "@/lib/ai/entitlement";
 import { FREE_TIER_WORD_LIMIT } from "@/lib/gating";
 
 describe("audit entitlement", () => {
   it("gives paid tiers an unlimited word budget", () => {
-    for (const tier of ["student", "professional", "institutional"]) {
+    for (const tier of ["student", "professional", "institutional", "Pro", "Pro Test", "Business", "Enterprise"]) {
       const entitlement = entitlementForTier(tier);
       expect(entitlement.isPro).toBe(true);
       expect(entitlement.wordLimit).toBe(Infinity);
     }
   });
 
-  it("treats free and unknown tiers as limited", () => {
-    for (const tier of ["free", "anonymous", "", "enterprise"]) {
-      const entitlement = entitlementForTier(tier);
-      expect(entitlement.isPro).toBe(false);
-      expect(entitlement.wordLimit).toBe(FREE_TIER_WORD_LIMIT);
-    }
+  it("limits the free plan and rejects unknown plans", () => {
+    expect(entitlementForTier("Free").wordLimit).toBe(FREE_TIER_WORD_LIMIT);
+    expect(() => entitlementForTier("unknown")).toThrow("Unknown Formatly subscription plan");
   });
 
   it("allows exactly the limit and rejects one word past it", () => {
@@ -28,6 +25,13 @@ describe("audit entitlement", () => {
   it("counts words the same way the editor does", () => {
     const free = entitlementForTier("free");
     expect(checkWordLimit("  one   two \n three  ", free).wordCount).toBe(3);
+  });
+
+  it("accepts active periods and rejects expired or invalid periods", () => {
+    const now = Date.parse("2026-12-08T12:00:00Z");
+    expect(subscriptionIsCurrent("2026-12-09T12:00:00Z", now)).toBe(true);
+    expect(subscriptionIsCurrent("2026-12-07T12:00:00Z", now)).toBe(false);
+    expect(() => subscriptionIsCurrent("invalid", now)).toThrow();
   });
 });
 

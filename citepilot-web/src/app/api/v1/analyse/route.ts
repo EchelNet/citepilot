@@ -124,6 +124,13 @@ export async function POST(request: Request): Promise<NextResponse> {
   const rateError = await checkRateLimit(request);
   if (rateError) return rateError;
 
+  // Reject known oversized multipart bodies before formData() buffers them.
+  // Allow framing overhead above the configured file/text limit.
+  const declaredLength = Number(request.headers.get("content-length"));
+  if (Number.isFinite(declaredLength) && declaredLength > aiConfig.maxUploadMb * 1024 * 1024 + 64 * 1024) {
+    return errorResponse(413, "Request body is too large.", "request_too_large", false, requestId);
+  }
+
   const start = Date.now();
 
   let form: FormData;
@@ -288,7 +295,12 @@ export async function POST(request: Request): Promise<NextResponse> {
 
   // The free-tier word limit is enforced here, not only in the editor: a
   // direct API call must not get more than the pricing page promises.
-  const entitlement = await resolveAuditEntitlement();
+  let entitlement;
+  try {
+    entitlement = await resolveAuditEntitlement();
+  } catch {
+    return errorResponse(503, "Subscription access could not be verified. Please try again shortly.", "entitlement_unavailable", true, requestId);
+  }
   const limitCheck = checkWordLimit(`${bodyText}\n${refText}`, entitlement);
   if (!limitCheck.allowed) {
     return errorResponse(

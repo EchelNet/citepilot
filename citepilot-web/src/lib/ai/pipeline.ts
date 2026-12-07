@@ -196,7 +196,7 @@ export async function runAnalysisPipeline(
     };
   };
 
-  const citationsStage = await runStage(
+  const citationsPromise = runStage(
     "citations",
     Boolean(bodyText),
     withStageBudget((attemptDeadline) =>
@@ -204,7 +204,7 @@ export async function runAnalysisPipeline(
     )
   );
 
-  const [refsStage, claimsStage] = await Promise.all([
+  const [citationsStage, refsStage, claimsStage] = await Promise.all([citationsPromise,
     runStage(
       "references",
       Boolean(refText),
@@ -260,21 +260,21 @@ export async function runAnalysisPipeline(
   // citations and references exist. Running them concurrently keeps the audit
   // inside its budget instead of paying for each stage serially.
   const verificationPromise = runVerification();
-  const matchStage = await runStage(
+  const matchPromise = runStage(
     "matching",
     Boolean(citations.length && refs.length),
     withStageBudget((attemptDeadline) =>
       matchCitationsToReferences(citations, refs, attemptDeadline)
     )
   );
-  const styleStage = await runStage(
+  const stylePromise = runStage(
     "style",
     Boolean(bodyText),
     withStageBudget((attemptDeadline) =>
       checkStyle(bodyText, citationStyle, citations, refs, attemptDeadline)
     )
   );
-  const verification = await verificationPromise;
+  const [matchStage, styleStage, verification] = await Promise.all([matchPromise, stylePromise, verificationPromise]);
   const matches = matchStage.value ?? [];
   const styleWarnings = styleStage.value ?? [];
   // A failed matching stage yields no matches; that must not be read as "no

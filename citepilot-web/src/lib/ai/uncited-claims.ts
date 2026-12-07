@@ -48,26 +48,32 @@ export async function detectUncitedClaims(
   }
 
   const docStructure: Array<{ paragraph_index: number; text: string }> = [];
-  let currentCharCount = 0;
   for (let i = 0; i < paras.length; i += 1) {
-    const pTxt = (paras[i].text || "").trim().slice(0, 2000);
+    const pTxt = (paras[i].text || "").trim();
     if (!pTxt) continue;
-    const itemLen = pTxt.length;
-    if (currentCharCount + itemLen > 115000) break;
     docStructure.push({
       paragraph_index: paras[i].paragraph_index ?? i,
       text: pTxt,
     });
-    currentCharCount += itemLen;
   }
 
-  const payload = JSON.stringify(docStructure);
-  const prompt = `Scan the following academic paragraphs and identify ONLY specific external empirical, statistical, or third-party research assertions that lack a citation marker. 
+  const chunks: typeof docStructure = [];
+  for (const paragraph of docStructure) {
+    for (let start = 0; start < paragraph.text.length; start += 12000) {
+      chunks.push({ paragraph_index: paragraph.paragraph_index, text: paragraph.text.slice(start, start + 12000) });
+    }
+  }
+  const findings: Array<{ paragraph_index: number; claim_text: string }> = [];
+  for (const chunk of chunks) {
+    if (deadline !== undefined && Date.now() >= deadline) {
+      throw Object.assign(new Error("Claim detection could not examine the entire document"), { kind: "budget_exhausted" });
+    }
+    const prompt = `Scan the following academic paragraphs and identify ONLY specific external empirical, statistical, or third-party research assertions that lack a citation marker.
 
 Completely skip and ignore all statements describing the author's own research methodology ("this study draws on..."), Table of Contents headings ("Historical Roots..."), figure captions, personal positionality reflections, and dissertation overviews.
 
 Paragraphs payload:
-${payload}
+${JSON.stringify([chunk])}
 
 Return JSON with structure:
 {
@@ -88,8 +94,10 @@ Return JSON with structure:
       UncitedClaimsResponseSchema,
       { deadline }
     );
+    findings.push(...validated.uncited_claims);
+  }
 
-  return validated.uncited_claims.map((c) => ({
+  return findings.map((c) => ({
     code: "UNCITED_FACTUAL_CLAIM",
     category: "citation_needed",
     paragraph_index: c.paragraph_index,

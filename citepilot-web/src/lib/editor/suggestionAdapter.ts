@@ -55,6 +55,9 @@ export function adaptAuditResponseToSuggestions(
     const occurrences = findOccurrences(manuscriptText, target);
     for (const match of occurrences) {
       if (isOverlapping(match.start, match.end)) continue;
+      // Model excerpts may stop inside a word even when matched in full.
+      if (/\p{L}|\p{N}/u.test(manuscriptText[match.end - 1] || "") &&
+          /\p{L}|\p{N}/u.test(manuscriptText[match.end] || "")) continue;
 
       const originalSnippet = manuscriptText.slice(match.start, match.end);
       const replacementText = w.suggestion || originalSnippet;
@@ -141,8 +144,9 @@ export function adaptAuditResponseToSuggestions(
     const target = (claim.claim_text || "").trim();
     if (!target) return;
 
-    const searchTarget = target.length > 80 ? target.slice(0, 80) : target;
-    const occurrences = findOccurrences(manuscriptText, searchTarget);
+    // Only offer an automatic insertion when the complete model quote is
+    // present. A prefix can end inside a word or identify the wrong sentence.
+    const occurrences = findOccurrences(manuscriptText, target);
 
     for (const match of occurrences) {
       if (isOverlapping(match.start, match.end)) continue;
