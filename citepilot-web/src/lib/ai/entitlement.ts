@@ -32,6 +32,8 @@ export async function resolveAuditEntitlement(): Promise<AuditEntitlement> {
   if (!isSupabaseConfigured) throw new Error("Formatly authentication is not configured");
   const session = await createClient();
   const { data: { user }, error: authError } = await session.auth.getUser();
+  if (!user && authError?.name === "AuthSessionMissingError")
+    return { ...FREE, tier: "anonymous" };
   if (authError) throw authError;
   if (!user) return { ...FREE, tier: "anonymous" };
 
