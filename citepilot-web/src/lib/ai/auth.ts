@@ -1,11 +1,9 @@
 /**
  * API-key auth + rate limiting.
  *
- * Rate limiting is authoritative in Supabase (`consume_rate_limit`, migration
- * 016) so the limit holds across serverless instances. If the shared store is
- * unreachable the per-instance sliding window still applies and the degradation
- * is logged — a database outage must not disable abuse control, and it must not
- * deny every legitimate request either.
+ * Rate limiting is authoritative in Supabase (`citepilot_consume_rate_limit`).
+ * A shared-store failure rejects the request rather than allowing an
+ * unenforced audit.
  */
 import { NextResponse } from "next/server";
 import { timingSafeEqual } from "node:crypto";
@@ -45,9 +43,7 @@ export function checkAuth(request: Request): NextResponse | null {
   return null;
 }
 
-const RATE_WINDOW_MS = 60_000;
 const RATE_WINDOW_SECONDS = 60;
-const buckets = new Map<string, number[]>();
 
 function clientIp(request: Request): string {
   const forwarded = request.headers.get("x-forwarded-for");
@@ -68,21 +64,6 @@ function tooManyRequests(retryAfterSeconds: number): NextResponse {
   );
 }
 
-/** Per-instance sliding window: the fallback when the shared store is unusable. */
-function checkLocalRateLimit(ip: string, limit: number): NextResponse | null {
-  const now = Date.now();
-  const bucket = (buckets.get(ip) || []).filter((t) => t > now - RATE_WINDOW_MS);
-
-  if (bucket.length >= limit) {
-    buckets.set(ip, bucket);
-    return tooManyRequests(Math.ceil(RATE_WINDOW_MS / 1000));
-  }
-
-  bucket.push(now);
-  buckets.set(ip, bucket);
-  return null;
-}
-
 /**
  * Returns an error response when the rate limit is exceeded, else null.
  *
@@ -99,7 +80,7 @@ export async function checkRateLimit(request: Request): Promise<NextResponse | n
   if (isSupabaseConfigured && hasServiceRole) {
     try {
       const admin = createAdminClient();
-      const { data, error } = await admin.rpc("consume_rate_limit", {
+      const { data, error } = await admin.rpc("citepilot_consume_rate_limit", {
         p_key: `analyse:${ip}`,
         p_limit: limit,
         p_window_seconds: RATE_WINDOW_SECONDS,
@@ -119,19 +100,12 @@ export async function checkRateLimit(request: Request): Promise<NextResponse | n
         return tooManyRequests(retryAfter);
       }
 
-      console.warn(
-        "[rate-limit] Shared limiter unavailable, applying the per-instance window:",
-        error?.message || "no rows returned"
-      );
+      console.error("[rate-limit] Shared limiter unavailable:", error?.message || "no rows returned");
     } catch (err) {
-      console.warn(
-        "[rate-limit] Shared limiter failed, applying the per-instance window:",
-        err instanceof Error ? err.message : err
-      );
+      console.error("[rate-limit] Shared limiter failed:", err);
     }
   }
-
-  return checkLocalRateLimit(ip, limit);
+  return jsonError(503, "Audit rate limiting is unavailable. Please try again shortly.");
 }
 
 /** Strips temp paths / truncates error messages before returning them to clients. */

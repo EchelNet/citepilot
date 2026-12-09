@@ -72,7 +72,7 @@ beforeEach(() => {
   state.configured = true;
   state.rpc = null;
   process.env.SUPABASE_SERVICE_ROLE_KEY = "service-role";
-  vi.spyOn(console, "warn").mockImplementation(() => {});
+  vi.spyOn(console, "error").mockImplementation(() => {});
 });
 
 afterEach(() => {
@@ -84,7 +84,7 @@ afterEach(() => {
 describe("shared rate limiter", () => {
   it("allows a request the shared counter accepts", async () => {
     state.rpc = async (fn) => {
-      expect(fn).toBe("consume_rate_limit");
+      expect(fn).toBe("citepilot_consume_rate_limit");
       return allowedRow(1);
     };
     await expect(checkRateLimit(request("10.1.1.1"))).resolves.toBeNull();
@@ -113,33 +113,27 @@ describe("shared rate limiter", () => {
     expect(retryAfter).toBeLessThanOrEqual(60);
   });
 
-  it("falls back to the per-instance window when the RPC errors", async () => {
+  it("fails closed when the RPC errors", async () => {
     state.rpc = async () => ({ data: null, error: { message: "relation does not exist" } });
-    await expect(checkRateLimit(request("10.1.1.4"))).resolves.toBeNull();
-    await expect(checkRateLimit(request("10.1.1.4"))).resolves.toBeNull();
-    const third = await checkRateLimit(request("10.1.1.4"));
-    expect(third?.status).toBe(429);
+    const response = await checkRateLimit(request("10.1.1.4"));
+    expect(response?.status).toBe(503);
   });
 
-  it("falls back to the per-instance window when the admin client throws", async () => {
+  it("fails closed when the admin client throws", async () => {
     state.rpc = async () => {
       throw new Error("fetch failed");
     };
-    await checkRateLimit(request("10.1.1.5"));
-    await checkRateLimit(request("10.1.1.5"));
-    const third = await checkRateLimit(request("10.1.1.5"));
-    expect(third?.status).toBe(429);
+    const response = await checkRateLimit(request("10.1.1.5"));
+    expect(response?.status).toBe(503);
   });
 
-  it("uses the per-instance window when Supabase is not configured", async () => {
+  it("fails closed when Supabase is not configured", async () => {
     state.configured = false;
     state.rpc = async () => {
       throw new Error("must not be called");
     };
-    await checkRateLimit(request("10.1.1.6"));
-    await checkRateLimit(request("10.1.1.6"));
-    const third = await checkRateLimit(request("10.1.1.6"));
-    expect(third?.status).toBe(429);
+    const response = await checkRateLimit(request("10.1.1.6"));
+    expect(response?.status).toBe(503);
   });
 
   it("is disabled when the configured limit is zero", async () => {

@@ -13,20 +13,10 @@ export async function GET() {
       return NextResponse.json({ audits: [] });
     }
 
-    const { data: userProfile } = await supabase
-      .from("users")
-      .select("id")
-      .eq("auth_user_id", user.id)
-      .maybeSingle();
-
-    if (!userProfile) {
-      return NextResponse.json({ audits: [] });
-    }
-
     const { data: audits, error: fetchErr } = await supabase
-      .from("audits")
+      .from("citepilot_audits")
       .select("id, document_name, citation_style, audit_mode, word_count, citation_count, reference_count, score, created_at, results")
-      .eq("user_id", userProfile.id)
+      .eq("user_id", user.id)
       .order("created_at", { ascending: false })
       .limit(30);
 
@@ -55,17 +45,6 @@ export async function DELETE(request: Request) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
     }
 
-    // Resolve public.users id for ownership check
-    const { data: userProfile } = await supabase
-      .from("users")
-      .select("id")
-      .eq("auth_user_id", user.id)
-      .maybeSingle();
-
-    if (!userProfile) {
-      return NextResponse.json({ error: "User profile not found" }, { status: 404 });
-    }
-
     const { searchParams } = new URL(request.url);
     const auditId = searchParams.get("id");
 
@@ -74,10 +53,10 @@ export async function DELETE(request: Request) {
     }
 
     const { error: deleteErr } = await supabase
-      .from("audits")
+      .from("citepilot_audits")
       .delete()
       .eq("id", auditId)
-      .eq("user_id", userProfile.id);
+      .eq("user_id", user.id);
 
     if (deleteErr) {
       return NextResponse.json({ error: deleteErr.message }, { status: 500 });

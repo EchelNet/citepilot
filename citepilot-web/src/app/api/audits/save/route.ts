@@ -16,13 +16,6 @@ export async function POST(request: Request) {
       );
     }
 
-    // Get user id from public.users
-    const { data: userProfile } = await supabase
-      .from("users")
-      .select("id")
-      .eq("auth_user_id", user.id)
-      .maybeSingle();
-
     const body = await request.json();
     const {
       document_name = "Manuscript Audit",
@@ -35,17 +28,10 @@ export async function POST(request: Request) {
       results = {},
     } = body;
 
-    if (!userProfile?.id) {
-      return NextResponse.json(
-        { error: "User profile not found. Please sign out and sign in again." },
-        { status: 404 }
-      );
-    }
-
     const { data: insertedAudit, error: insertErr } = await supabase
-      .from("audits")
+      .from("citepilot_audits")
       .insert({
-        user_id: userProfile.id,
+        user_id: user.id,
         document_name,
         citation_style,
         audit_mode,

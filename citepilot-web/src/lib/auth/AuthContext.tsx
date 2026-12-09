@@ -52,53 +52,51 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const fetchProfileAndSubscription = useCallback(async (authUser: User) => {
     if (!supabase) return;
     try {
-      // 1. Fetch profile from public.users
-      const { data: userProfile, error: profileErr } = await supabase
-        .from("users")
-        .select("*")
-        .eq("auth_user_id", authUser.id)
-        .maybeSingle();
-
-      if (userProfile && !profileErr) {
-        // 2. Fetch subscription if user profile exists
-        const { data: subData } = await supabase
-          .from("subscriptions")
-          .select("*")
-          .eq("user_id", userProfile.id)
-          .eq("status", "active")
-          .maybeSingle();
-
-        // A subscription row can outlive its paid period (cancellation, missed
-        // renewal). The UI must not advertise Pro access the server will refuse.
-        const periodEnd = subData?.current_period_end
-          ? new Date(subData.current_period_end as string)
-          : null;
-        const expired = Boolean(periodEnd && periodEnd.getTime() <= Date.now());
-
-        setProfile(
-          expired
-            ? { ...(userProfile as UserProfile), tier: "free" }
-            : (userProfile as UserProfile)
-        );
-        setSubscription(expired ? null : ((subData as UserSubscription) ?? null));
-      } else {
-        // Fallback profile from auth metadata if not yet created by trigger.
-        // Tier always falls back to "free": user metadata is client-writable,
-        // so it can never grant a paid entitlement.
-        const meta = authUser.user_metadata || {};
-        const fallbackProfile: UserProfile = {
-          id: authUser.id,
-          auth_user_id: authUser.id,
-          email: authUser.email || "",
-          name: meta.full_name || meta.name || (authUser.email ? authUser.email.split("@")[0] : "Researcher"),
-          role: "user",
-          tier: "free",
-          avatar_url: meta.avatar_url || null,
-        };
-        setProfile(fallbackProfile);
+      const { data: subscriptions, error: subscriptionError } = await supabase
+        .from("subscriptions")
+        .select("id, plan_id, status, current_period_end, billing_cycle")
+        .eq("user_id", authUser.id)
+        .eq("status", "active")
+        .order("created_at", { ascending: false })
+        .limit(1);
+      if (subscriptionError) throw subscriptionError;
+      const subData = subscriptions?.[0];
+      let tier: UserProfile["tier"] = "free";
+      let currentSubscription: UserSubscription | null = null;
+      if (subData) {
+        const expiry = Date.parse(subData.current_period_end || "");
+        if (!Number.isFinite(expiry)) throw new Error("Invalid Formatly subscription expiry");
+        if (expiry > Date.now()) {
+          const { data: plan, error: planError } = await supabase
+            .from("subscription_plans")
+            .select("name, is_active")
+            .eq("id", subData.plan_id)
+            .single();
+          if (planError) throw planError;
+          if (plan?.is_active === true) {
+            const name = String(plan.name).toLowerCase();
+            if (["pro", "pro test", "professional", "student"].includes(name)) tier = "professional";
+            else if (["business", "enterprise", "institutional"].includes(name)) tier = "institutional";
+            else if (name !== "free") throw new Error("Unknown Formatly plan");
+            if (tier !== "free") currentSubscription = { ...subData, tier } as UserSubscription;
+          }
+        }
       }
+      const meta = authUser.user_metadata || {};
+      setProfile({
+        id: authUser.id,
+        auth_user_id: authUser.id,
+        email: authUser.email || "",
+        name: meta.full_name || meta.name || (authUser.email ? authUser.email.split("@")[0] : "Researcher"),
+        role: "user",
+        tier,
+        avatar_url: meta.avatar_url || null,
+      });
+      setSubscription(currentSubscription);
     } catch (err) {
       console.warn("Could not load user profile:", err);
+      setProfile(null);
+      setSubscription(null);
     }
   }, [supabase]);
 
@@ -203,8 +201,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const isPro =
     profile?.tier === "student" ||
     profile?.tier === "professional" ||
-    profile?.tier === "institutional" ||
-    subscription?.status === "active";
+    profile?.tier === "institutional";
 
   return (
     <AuthContext.Provider
