@@ -365,7 +365,7 @@ export async function runAnalysisPipeline(
       servedStyleWarnings = aiFirst.response.style_warnings as unknown as typeof styleWarnings;
       servedUncitedClaims = aiFirst.response.uncited_claims as unknown as typeof uncitedClaims;
       if (aiFirst.chunkFailures > 0) {
-        checks.push({ name: "ai_first", label: "AI-first audit", status: "partial", message: aiFirst.chunkFailures + " of " + aiFirst.chunks + " AI-first chunks failed; served findings may be incomplete.", reason: null });
+        checks.push({ name: "ai_first", label: "AI-first audit", status: "partial", message: aiFirst.chunkFailures + " of " + aiFirst.chunks + " AI-first chunks failed; served findings may be incomplete." });
       }
       shadowAudit = {
         engine: aiConfig.auditEngine,
