@@ -27,6 +27,95 @@ function findOccurrences(haystack: string, needle: string): { start: number; end
   return results;
 }
 
+const RULE_TITLES: Record<string, string> = {
+  MISSING_COMMA_IN_CITATION: "Missing comma in citation",
+  MISSING_DOI_OR_URL: "Missing DOI or URL",
+  CITATION_YEAR_MISMATCH: "Citation year does not match reference",
+  YEAR_MISMATCH: "Citation year does not match reference",
+  UNMATCHED_CITATION: "Unmatched citation",
+  CITATION_STYLE: "Citation format",
+};
+
+/** Authors read findings, not rule codes: "MISSING_DOI_OR_URL" becomes
+ * "Missing DOI or URL". The raw code stays on the suggestion for support. */
+function humanizeRuleCode(code?: string): string {
+  if (!code) return "Academic style alignment";
+  if (RULE_TITLES[code]) return RULE_TITLES[code];
+  const words = code.toLowerCase().split("_").filter(Boolean);
+  if (!words.length) return "Academic style alignment";
+  return words
+    .map((word, i) =>
+      word === "doi" || word === "url"
+        ? word.toUpperCase()
+        : i === 0
+          ? word.charAt(0).toUpperCase() + word.slice(1)
+          : word
+    )
+    .join(" ");
+}
+
+interface DerivedFix {
+  replacement: string;
+  applyable: boolean;
+  guidance?: string;
+}
+
+/**
+ * The audit pipeline phrases some suggestions as instructions to the author
+ * ("Change to (Vaswani et al., 2017)", "Add the DOI or URL for this
+ * reference."). Applying those verbatim would insert the instruction into
+ * the manuscript or replace a whole reference with a sentence, so only a
+ * suggestion that is itself manuscript text may be auto-applied. Everything
+ * else is surfaced as guidance the author acts on themselves.
+ */
+function deriveStyleFix(original: string, suggestion?: string): DerivedFix {
+  const raw = (suggestion || "").trim();
+  if (!raw || raw === original) {
+    return {
+      replacement: original,
+      applyable: false,
+      guidance: "Edit the highlighted text yourself, then dismiss this finding.",
+    };
+  }
+  const yearInstruction = raw.match(
+    /change the citation year to\s+((?:19|20)\d{2})/i
+  );
+  if (yearInstruction) {
+    const replacement = original.replace(/(?:19|20)\d{2}/, yearInstruction[1]);
+    if (replacement !== original) return { replacement, applyable: true };
+  }
+  const stripped = raw
+    .replace(/^(change|replace)(\s+it)?\s+(to|with)\s+/i, "")
+    .trim();
+  const looksInstructional =
+    /^(add|insert|remove|check|verify|ensure|consider|use|include|provide|update|correct|change|replace)\b/i.test(
+      stripped
+    ) && !stripped.startsWith("(");
+  if (looksInstructional || stripped === original) {
+    return { replacement: original, applyable: false, guidance: raw };
+  }
+  return { replacement: stripped, applyable: true };
+}
+
+/** A year-mismatch issue names the reference-list year; correcting the
+ * in-text year is a safe, mechanical rewrite. Without that, a citation
+ * finding has no automatic fix and must not offer a no-op Apply button. */
+function deriveCitationFix(original: string, issueMessage: string): DerivedFix {
+  const referenceYear = issueMessage.match(
+    /reference(?: list entry)? year\s+((?:19|20)\d{2})/i
+  );
+  if (referenceYear) {
+    const replacement = original.replace(/(?:19|20)\d{2}/, referenceYear[1]);
+    if (replacement !== original) return { replacement, applyable: true };
+  }
+  return {
+    replacement: original,
+    applyable: false,
+    guidance:
+      "Check this citation against the reference list and edit it yourself, then dismiss this finding.",
+  };
+}
+
 /**
  * Directly transforms an AuditResponse into production EditorSuggestion entities
  * with stable deterministic IDs and accurate span offsets.
@@ -60,16 +149,18 @@ export function adaptAuditResponseToSuggestions(
           /\p{L}|\p{N}/u.test(manuscriptText[match.end] || "")) continue;
 
       const originalSnippet = manuscriptText.slice(match.start, match.end);
-      const replacementText = w.suggestion || originalSnippet;
+      const fix = deriveStyleFix(originalSnippet, w.suggestion);
 
       suggestions.push({
         id: `style-${idx}`,
         category: "style",
         fixType: "replace",
         original: originalSnippet,
-        replacement: replacementText,
+        replacement: fix.replacement,
+        applyable: fix.applyable,
+        guidance: fix.guidance,
         span: { start: match.start, end: match.end },
-        title: w.code ? `Style Rule: ${w.code}` : "Academic Style Alignment",
+        title: humanizeRuleCode(w.code),
         explanation: w.message || "Deviation from academic citation style standard detected.",
         educationalContext: w.educational_context,
         ruleCode: w.code,
@@ -106,19 +197,30 @@ export function adaptAuditResponseToSuggestions(
         c.issues?.[0]?.message ||
         (hasNoMatch ? "Citation not found in reference list." : "Citation formatting anomaly.");
       const ruleCode = c.issues?.[0]?.code || (hasNoMatch ? "UNMATCHED_CITATION" : "CITATION_STYLE");
+      const originalSnippet = manuscriptText.slice(match.start, match.end);
+      const fix = deriveCitationFix(originalSnippet, issueMessage);
+      const isYearMismatch = fix.applyable && /year/i.test(issueMessage);
 
       suggestions.push({
         id: `citation-${idx}`,
         category: "citation",
         fixType: "replace",
-        original: manuscriptText.slice(match.start, match.end),
-        replacement: raw,
+        original: originalSnippet,
+        replacement: fix.replacement,
+        applyable: fix.applyable,
+        guidance: fix.guidance,
         span: { start: match.start, end: match.end },
-        title: hasNoMatch ? "Unmatched Citation Reference" : "Citation Format Notice",
+        title: hasNoMatch
+          ? "Unmatched citation"
+          : isYearMismatch
+            ? "Citation year does not match reference"
+            : humanizeRuleCode(ruleCode),
         explanation: issueMessage,
         educationalContext: hasNoMatch
           ? "Every citation cited in the manuscript body must correspond to a full entry in the references list."
-          : "Standardize citation syntax according to target academic style.",
+          : isYearMismatch
+            ? "The in-text year must match the year of the reference-list entry it points to."
+            : "Standardize citation syntax according to target academic style.",
         ruleCode,
         severity: hasNoMatch ? "high" : "medium",
         impactScore: 10,
@@ -161,7 +263,7 @@ export function adaptAuditResponseToSuggestions(
         original: snippet,
         replacement: placeholder,
         span: { start: match.start, end: match.end },
-        title: "Unsubstantiated Empirical Claim",
+        title: "Unsubstantiated empirical claim",
         explanation:
           "Empirical assertion, statistical metric, or factual claim made without an accompanying primary citation.",
         educationalContext:
@@ -241,7 +343,7 @@ export function adaptAuditResponseToSuggestions(
     const finding = isRetracted
       ? {
           fixType: "replace" as const,
-          title: "Retracted Academic Paper Detected",
+          title: "Retracted paper detected",
           explanation:
             retraction?.message ||
             "This cited source has been formally retracted in peer-reviewed literature. Remove or contextualize.",
@@ -297,7 +399,7 @@ export function adaptAuditResponseToSuggestions(
         : hasDiscrepancies
           ? {
               fixType: "correct_reference" as const,
-              title: `Metadata Discrepancy Found in ${provider}`,
+              title: `Metadata discrepancy found in ${provider}`,
               explanation:
                 validation?.discrepancies?.[0]?.message ||
                 `Metadata discrepancy with ${provider} records.`,
@@ -333,6 +435,11 @@ export function adaptAuditResponseToSuggestions(
         fixType: finding.fixType,
         original: fullSnippet,
         replacement: fullSnippet,
+        // No automated rewrite can check a publisher record or invent a
+        // DOI, so these findings guide the author instead of offering a
+        // no-op Apply fix button.
+        applyable: false,
+        guidance: finding.educationalContext,
         span: { start: match.start, end: endOffset },
         title: finding.title,
         explanation: finding.explanation,
@@ -385,4 +492,3 @@ export function summarizeFindings(
     byCategory,
   };
 }
-
