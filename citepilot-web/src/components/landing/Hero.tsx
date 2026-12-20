@@ -53,7 +53,7 @@ export default function Hero() {
           data-testid="hero-subtext"
         >
           Like an editor with a red pen, CitePilot marks up your manuscript for uncited claims and
-          missing or mismatched references, then checks each source against Crossref and OpenAlex for anything fabricated or quietly retracted. fabricated or quietly retracted.
+          missing or mismatched references, then checks each source against Crossref and OpenAlex for anything fabricated or quietly retracted.
         </p>
 
         {/* Dual CTAs */}
