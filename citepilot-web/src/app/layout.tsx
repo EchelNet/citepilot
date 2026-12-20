@@ -44,13 +44,13 @@ export const metadata: Metadata = {
     type: "website",
     title: "CitePilot \u2014 Academic Citation & Reference List Audit",
     description: "Check your citations before you submit. Audit manuscript citations and reference entries against Crossref metadata.",
-    images: [{ url: "/brand/og-image.svg", width: 1200, height: 630, alt: "CitePilot Social Preview" }],
+    images: [{ url: "/brand/og-image.png", width: 1200, height: 630, alt: "CitePilot Social Preview", type: "image/png" }],
   },
   twitter: {
     card: "summary_large_image",
     title: "CitePilot \u2014 Academic Citation Audit",
     description: "Check your citations before you submit. Audited against Crossref metadata.",
-    images: ["/brand/twitter-card.svg"],
+    images: ["/brand/og-image.png"],
   },
 };
 

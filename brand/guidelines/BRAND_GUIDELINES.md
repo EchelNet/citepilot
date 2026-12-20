@@ -26,8 +26,8 @@ Welcome to the centralized brand asset repository for **CitePilot** — the Acad
 
 | Asset File | Format | Dimensions | Usage |
 |---|---|---|---|
-| [`og-image.svg`](../social/og-image.svg) | SVG | 1200 x 630 px | OpenGraph preview for WhatsApp, LinkedIn, Facebook |
-| [`twitter-card.svg`](../social/twitter-card.svg) | SVG | 800 x 418 px | Twitter Summary Card preview |
+| [`og-image.png`](../social/og-image.png) | PNG | 1200 x 630 px | OpenGraph + Twitter preview for WhatsApp, LinkedIn, Facebook, X (regenerate with `social/generate-og-image.py`) |
+| [`og-image.svg`](../social/og-image.svg) / [`twitter-card.svg`](../social/twitter-card.svg) | SVG | source artwork | Retained as editable source only; social platforms do not render SVG previews, so metadata must use the PNG above |
 
 ---
 
@@ -44,4 +44,4 @@ Welcome to the centralized brand asset repository for **CitePilot** — the Acad
 
 ## 5. Web App Public Mirror
 
-Public static web assets are mirrored directly to `citepilot-web/public/brand/` for production Next.js static asset serving.
+Public static web assets are mirrored directly to `citepilot-web/public/brand/` for production Next.js static asset serving. The social preview PNG is mirrored to `citepilot-web/public/brand/og-image.png` and referenced by both OpenGraph and Twitter metadata in `citepilot-web/src/app/layout.tsx`.
