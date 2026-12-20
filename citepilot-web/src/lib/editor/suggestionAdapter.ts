@@ -68,7 +68,7 @@ interface DerivedFix {
  * suggestion that is itself manuscript text may be auto-applied. Everything
  * else is surfaced as guidance the author acts on themselves.
  */
-/** Rewrite the year only when the target contains exactly one year;  * otherwise the correction is ambiguous and becomes guidance. */ function replaceSoleYear(original: string, year: string): string { const years = original.match(/(?:19|20)\d{2}/g) ?? []; return years.length === 1 ? original.replace(years[0], year) : original; } function deriveStyleFix(original: string, suggestion?: string): DerivedFix {   const years = original.match(/(?:19|20)\d{2}/g) ?? [];   return years.length === 1 ? original.replace(years[0], year) : original; }  function deriveStyleFix(original: string, suggestion?: string): DerivedFix {
+/** Rewrite the year only when the target contains exactly one year;  * otherwise the correction is ambiguous and becomes guidance. */ function replaceSoleYear(original: string, year: string): string { const years = original.match(/(?:19|20)\d{2}/g) ?? []; return years.length === 1 ? original.replace(years[0], year) : original; }  function deriveStyleFix(original: string, suggestion?: string): DerivedFix {
   const raw = (suggestion || "").trim();
   if (!raw || raw === original) {
     return {
