@@ -104,6 +104,16 @@ export const UncitedClaimsResponseSchema = z.object({
   uncited_claims: z.array(UncitedClaimItemSchema).default([]),
 });
 
+/** AI-first single-pass audit response (see prompts/audit-v1). */
+export const AiFirstAuditResponseSchema = z.object({
+  citations: z.array(ExtractedCitationItemSchema).default([]),
+  references: z.array(ParsedReferenceItemSchema).default([]),
+  matches: z.array(CitationMatchItemSchema).default([]),
+  style_warnings: z.array(StyleWarningItemSchema).default([]),
+  uncited_claims: z.array(UncitedClaimItemSchema).default([]),
+});
+export type AiFirstAuditResponse = z.infer<typeof AiFirstAuditResponseSchema>;
+
 /* ------------------------------------------------------------------ */
 /* API payload request schemas                                        */
 /* ------------------------------------------------------------------ */
