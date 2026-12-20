@@ -66,7 +66,7 @@ const STAGE_LABELS = {
   uncited_claims: "Uncited claim detection",
   matching: "Citation-to-reference matching",
   style: "Citation style checking",
-  verification: "Crossref / OpenAlex verification",
+  verification: "Crossref / OpenAlex verification", ai_first: "AI-first audit",
 } as const;
 
 function describeError(error: unknown): { kind: string; message: string } {
