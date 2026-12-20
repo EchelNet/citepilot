@@ -3,6 +3,7 @@
 import React from "react";
 import Header from "@/components/landing/Header";
 import Hero from "@/components/landing/Hero";
+import WhyItMatters from "@/components/landing/WhyItMatters";
 import FeatureTriptych from "@/components/landing/FeatureTriptych";
 import HowItWorks from "@/components/landing/HowItWorks";
 import CitationStyles from "@/components/landing/CitationStyles";
@@ -28,6 +29,9 @@ export default function LandingView() {
       <main id="main-content" className="flex-1 w-full flex flex-col">
         {/* Editorial Hero Block with Embedded Live Demo */}
         <Hero />
+
+        {/* Why It Matters: Three Ways */}
+        <WhyItMatters />
 
         {/* Core Capabilities 3-Card Triptych Grid */}
         <FeatureTriptych />
