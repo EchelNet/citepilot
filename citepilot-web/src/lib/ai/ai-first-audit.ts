@@ -342,7 +342,7 @@ async function auditChunk(
       prompt,
       AI_FIRST_AUDIT_SYSTEM_PROMPT,
       AiFirstAuditResponseSchema,
-      input.deadline,
+      { deadline: input.deadline },
     );
   } catch (strictError) {
     const raw = await callGemini(
