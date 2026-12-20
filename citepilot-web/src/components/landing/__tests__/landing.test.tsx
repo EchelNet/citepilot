@@ -134,8 +134,8 @@ describe("Milestone 3: Hero Component (Hero.tsx)", () => {
     expect(headline).toBeInTheDocument();
     expect(headline).toHaveClass("font-display");
     expect(headline).toHaveClass("tracking-[-0.0100em]");
-    expect(headline).toHaveTextContent("Write with absolute");
-    expect(headline).toHaveTextContent("academic confidence.");
+    expect(headline).toHaveTextContent("Verify every citation.");
+    expect(headline).toHaveTextContent("Before your reader does.");
   });
 
   it("renders centered editorial subtext and legal microcopy", () => {
