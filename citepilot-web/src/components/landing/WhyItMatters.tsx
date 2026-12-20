@@ -3,7 +3,7 @@ export default function WhyItMatters() {
     <section className="py-12 sm:py-20 border-t-2 border-rule bg-paper" id="problem">
       <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
         <div className="max-w-[58ch] mb-8 sm:mb-11">
-          <span className="font-type text-[13px] font-bold tracking-wider text-ink-faint block mb-2.5 before:content-['§\\0020']">
+          <span className="font-type text-[13px] font-bold tracking-wider text-ink-faint block mb-2.5 before:content-['§_']">
             Why it matters
           </span>
           <h2 className="font-type font-bold text-[clamp(24px,3vw,32px)] leading-[1.25] m-0 text-ink">
