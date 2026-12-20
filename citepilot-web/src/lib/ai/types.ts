@@ -74,7 +74,7 @@ export interface CheckStatus {
     | "uncited_claims"
     | "matching"
     | "style"
-    | "verification";
+    | "verification" | "ai_first";
   label: string;
   status: "completed" | "partial" | "unavailable" | "skipped";
   /** Why a check was skipped: not applicable, or the time budget ran out. */
