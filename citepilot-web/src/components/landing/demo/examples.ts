@@ -1,4 +1,4 @@
-import type { AuditResponse } from "@/lib/types";
+import type { AnalysisCheck, AuditResponse } from "@/lib/types";
 
 /**
  * Worked examples for the marketing demo.
@@ -22,7 +22,7 @@ export interface DemoExample {
 
 const DOI_MESSAGE =
   "The reference is missing a DOI or URL, which APA 7th requires for journal articles and other digital sources.";
-const DOI_SUGGESTION = "Add the DOI or URL for the paper.";
+const DOI_SUGGESTION = "Add the DOI or URL for the paper."; const COMPLETED_CHECKS: AnalysisCheck[] = [{ name: "citations", label: "Citations", status: "completed" }, { name: "references", label: "References", status: "completed" }, { name: "uncited_claims", label: "Uncited claims", status: "completed" }, { name: "verification", label: "Reference verification", status: "completed" }, { name: "matching", label: "Citation matching", status: "completed" }, { name: "style", label: "Style", status: "completed" }];
 const DOI_EDUCATIONAL =
   "Include the DOI or URL at the end of the reference to ensure digital traceability.";
 
@@ -45,7 +45,7 @@ export const DEMO_EXAMPLES: DemoExample[] = [
     ].join("\n"),
     auditData: {
       status: "completed",
-      citation_style: "apa7",
+      citation_style: "apa7", checks: COMPLETED_CHECKS,
       citations: [
         {
           raw_text: "(Devlin et al., 2019)",
@@ -123,7 +123,7 @@ export const DEMO_EXAMPLES: DemoExample[] = [
     ].join("\n"),
     auditData: {
       status: "completed",
-      citation_style: "apa7",
+      citation_style: "apa7", checks: COMPLETED_CHECKS,
       citations: [],
       style_warnings: [
         {
