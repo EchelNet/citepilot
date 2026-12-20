@@ -18,6 +18,7 @@ import { validateReferenceWithOpenalex } from "./openalex";
 import { validateReferenceWithOpenLibrary } from "./openlibrary";
 import { detectUncitedClaims } from "./uncited-claims";
 import {
+  runAiFirstAudit,
   runAiFirstAuditShadow,
   type ShadowAuditSummary,
 } from "./ai-first-audit";
@@ -329,32 +330,98 @@ export async function runAnalysisPipeline(
     throw coreErrors[0];
   }
 
-  // AI-first shadow audit (AUDIT_ENGINE, shadow by default): compare
-  // counts only; the legacy result below stays primary and unchanged.
-  const shadowAudit = await runAiFirstAuditShadow({
-    bodyText,
-    referencesText: refText,
-    citationStyle,
-    deadline,
-    legacyCounts: {
-      citations: citationResults.length,
-      references: refResults.length,
-      matches: matches.length,
-      style_warnings: styleWarnings.length,
-      uncited_claims: uncitedClaims.length,
-    },
-  });
-
+  // AI-first engine (AUDIT_ENGINE, shadow by default). Shadow and
+  // legacy keep the legacy result primary; ai-first serves the
+  // AI-first findings as primary, retaining legacy provider
+  // verification per reference position, and falls back to the
+  // legacy result when every chunk fails or time runs out.
+  const legacyCounts = {
+    citations: citationResults.length,
+    references: refResults.length,
+    matches: matches.length,
+    style_warnings: styleWarnings.length,
+    uncited_claims: uncitedClaims.length,
+  };
+  let servedCitations = citationResults;
+  let servedReferences = refResults;
+  let servedMatches = matches;
+  let servedStyleWarnings = styleWarnings;
+  let servedUncitedClaims = uncitedClaims;
+  let shadowAudit: ShadowAuditSummary;
+  if (aiConfig.auditEngine === "ai-first" && deadline - Date.now() >= 10000) {
+    const servingStartedAt = Date.now();
+    try {
+      const aiFirst = await runAiFirstAudit({ bodyText, referencesText: refText, citationStyle, deadline });
+      servedCitations = aiFirst.response.citations as unknown as typeof citationResults;
+      servedReferences = aiFirst.response.references.map((reference, index) => ({
+        ...reference,
+        status: refResults[index]?.status ?? "unchecked",
+        crossref_validation: refResults[index]?.crossref_validation ?? null,
+        openalex_validation: refResults[index]?.openalex_validation ?? null,
+        openlibrary_validation: refResults[index]?.openlibrary_validation ?? null,
+        retraction_info: refResults[index]?.retraction_info ?? null,
+      })) as unknown as typeof refResults;
+      servedMatches = aiFirst.response.matches as unknown as typeof matches;
+      servedStyleWarnings = aiFirst.response.style_warnings as unknown as typeof styleWarnings;
+      servedUncitedClaims = aiFirst.response.uncited_claims as unknown as typeof uncitedClaims;
+      if (aiFirst.chunkFailures > 0) {
+        checks.push({ name: "ai_first", label: "AI-first audit", status: "partial", message: aiFirst.chunkFailures + " of " + aiFirst.chunks + " AI-first chunks failed; served findings may be incomplete.", reason: null });
+      }
+      shadowAudit = {
+        engine: aiConfig.auditEngine,
+        primary_engine: "ai-first",
+        prompt_version: "audit-v1",
+        status: "completed",
+        reason: null,
+        truncated: aiFirst.truncated,
+        chunks: aiFirst.chunks,
+        chunk_failures: aiFirst.chunkFailures,
+        salvaged_chunks: aiFirst.salvagedChunks,
+        dropped_spans: aiFirst.droppedSpans,
+        dropped_items: aiFirst.droppedItems,
+        legacy_counts: legacyCounts,
+        ai_first_counts: aiFirst.counts,
+        deltas: {
+          citations: aiFirst.counts.citations - legacyCounts.citations,
+          references: aiFirst.counts.references - legacyCounts.references,
+          matches: aiFirst.counts.matches - legacyCounts.matches,
+          style_warnings: aiFirst.counts.style_warnings - legacyCounts.style_warnings,
+          uncited_claims: aiFirst.counts.uncited_claims - legacyCounts.uncited_claims,
+        },
+        duration_ms: Date.now() - servingStartedAt,
+      };
+    } catch (error) {
+      shadowAudit = {
+        engine: aiConfig.auditEngine,
+        primary_engine: "legacy",
+        prompt_version: "audit-v1",
+        status: "failed",
+        reason: error instanceof Error ? error.message : "AI-first audit failed; served legacy result",
+        truncated: false,
+        chunks: 0,
+        chunk_failures: 0,
+        salvaged_chunks: 0,
+        dropped_spans: 0,
+        dropped_items: 0,
+        legacy_counts: legacyCounts,
+        ai_first_counts: null,
+        deltas: null,
+        duration_ms: Date.now() - servingStartedAt,
+      };
+    }
+  } else {
+    shadowAudit = await runAiFirstAuditShadow({ bodyText, referencesText: refText, citationStyle, deadline, legacyCounts });
+  }
   return {
-    citations: citationResults,
-    references: refResults,
-    matches,
-    style_warnings: styleWarnings,
-    uncited_claims: uncitedClaims,
+    citations: servedCitations,
+    references: servedReferences,
+    matches: servedMatches,
+    style_warnings: servedStyleWarnings,
+    uncited_claims: servedUncitedClaims,
     audit_engine: aiConfig.auditEngine,
     shadow_audit: shadowAudit,
-    recency: calculatePublicationRecency(refResults),
-    status: failed.length > 0 ? "partial" : "completed",
+    recency: calculatePublicationRecency(servedReferences),
+    status: failed.length > 0 || shadowAudit.chunk_failures > 0 ? "partial" : "completed",
     checks,
   };
 }
