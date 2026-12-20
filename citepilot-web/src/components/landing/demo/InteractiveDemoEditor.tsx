@@ -5,7 +5,8 @@ import { ManuscriptEditorWorkspace } from "@/components/dashboard/editor/Manuscr
 import {
   auditReducer,
   auditSummary,
-  initialAuditState,
+  CHECK_IDS,
+  createAuditState,
 } from "@/lib/auditState";
 import { DEMO_EXAMPLES } from "./examples";
 
@@ -33,7 +34,6 @@ export function InteractiveDemoEditor({
       DEMO_EXAMPLES[0].id
   );
   const [resetNonce, setResetNonce] = useState(0);
-
   const example =
     DEMO_EXAMPLES.find((item) => item.id === activeExampleId) ??
     DEMO_EXAMPLES[0];
@@ -43,9 +43,14 @@ export function InteractiveDemoEditor({
   const audit = useMemo(
     () =>
       auditSummary(
-        auditReducer(initialAuditState, {
+        auditReducer(createAuditState(), {
           type: "audit/loaded",
           data: example.auditData,
+          checks: [...CHECK_IDS],
+          status: "complete",
+          style: "apa7",
+          mode: "full",
+          at: 0,
         })
       ),
     [example]
