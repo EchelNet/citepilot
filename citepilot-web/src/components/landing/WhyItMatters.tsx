@@ -4,13 +4,13 @@ export default function WhyItMatters() {
       <div className="max-w-[1080px] mx-auto px-4 sm:px-8">
         <div className="max-w-[58ch] mb-8 sm:mb-11">
           <span className="font-type text-[13px] font-bold tracking-wider text-ink-faint block mb-2.5 before:content-['§\\0020']">
-            Why citation audits matter
+            Why it matters
           </span>
           <h2 className="font-type font-bold text-[clamp(24px,3vw,32px)] leading-[1.25] m-0 text-ink">
-            Catch citation errors before peer review does
+            Three ways a citation can quietly sink your paper.
           </h2>
           <p className="mt-3.5 text-ink-soft text-base leading-[1.6] font-medium">
-            Citation mistakes often go unnoticed during standard proofreading — until peer review or publication.
+            None of these show up in a spell-check. All of them can show up in a reviewer’s report.
           </p>
         </div>
 
@@ -23,7 +23,7 @@ export default function WhyItMatters() {
               Missing &amp; Unverified Citations
             </h3>
             <p className="text-[14.5px] leading-[1.6] text-ink-soft m-0 font-medium">
-              In-text citations that have no matching entry in your bibliography list, or sources that cannot be located in academic databases.
+              Claims with no citation, in-text citations with no matching bibliography entry, or sources that cannot be located in academic databases.
             </p>
           </div>
 
@@ -35,7 +35,7 @@ export default function WhyItMatters() {
               Mismatched Reference Details
             </h3>
             <p className="text-[14.5px] leading-[1.6] text-ink-soft m-0 font-medium">
-              Discrepancies in publication year, author name, page numbers, or journal titles between your text and reference list.
+              The paper exists, but the year, author, pages or journal title in your reference list do not match the record.
             </p>
           </div>
 
@@ -47,7 +47,7 @@ export default function WhyItMatters() {
               Retracted Literature Alerts
             </h3>
             <p className="text-[14.5px] leading-[1.6] text-ink-soft m-0 font-medium">
-              Sources cited in your bibliography that have been withdrawn or retracted post-publication by publishers.
+              A real paper, cited in good faith, that has since been withdrawn by its publisher.
             </p>
           </div>
         </div>
