@@ -18,7 +18,22 @@ function num(value: string | undefined, fallback: number): number {
 const PLATFORM_MAX_DURATION_MS = 60_000;
 const RESPONSE_HEADROOM_MS = 5_000;
 
+export type AuditEngine = "legacy" | "shadow" | "ai-first";
+
+/**
+ * AUDIT_ENGINE selects the audit engine. Shadow is the default: the
+ * AI-first audit runs alongside the legacy pipeline for comparison
+ * only and never changes the returned result. Set AUDIT_ENGINE=legacy
+ * to disable it, or ai-first once shadow results are trusted.
+ */
+export function resolveAuditEngine(value: string | undefined): AuditEngine {
+  const normalized = (value ?? "").trim().toLowerCase();
+  if (normalized === "legacy" || normalized === "ai-first") return normalized;
+  return "shadow";
+}
+
 export const aiConfig = {
+  auditEngine: resolveAuditEngine(process.env.AUDIT_ENGINE),
   googleApiKey: (process.env.GOOGLE_API_KEY || process.env.GEMINI_API_KEY || "").trim(),
   // `gemini-3.8-flash` is listed for this account but did not return within 90
   // seconds on a minimal request (2026-11-14), which made every audit hit the
