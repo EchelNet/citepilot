@@ -246,7 +246,7 @@ export async function runAnalysisPipeline(
           }
         : verificationAttempted && verification.unavailableCount > 0
           ? {
-              message: `${verification.unavailableCount} of ${refs.length} references could not be checked by every provider (a lookup failed or was rate-limited). Those references are unverified, not confirmed correct.`,
+              message: `${verification.unavailableCount} of ${refs.length} references could not be verified by any provider (a lookup failed or was rate-limited). Those references are unverified, not confirmed correct.`,
             }
           : !verificationAttempted
             ? { reason: "not_applicable", message: "No reference entries were available to verify." }
@@ -494,11 +494,20 @@ async function verifyReferences(
     r.status === "fulfilled" ? r.value : unavailable("Retraction check", r.reason)
   );
 
-  const unavailableCount = refs.filter((_, i) =>
-    [crossrefResults[i], openalexResults[i], openlibraryResults[i], retractionResults[i]].some(
-      (r) => r["status"] === "verification_unavailable"
-    )
-  ).length;
+  // Verified by any provider counts as verified: a failed or expired
+  // fallback lookup must not mark verification partial. Retraction is a
+  // separate check (surfaced per reference) and does not degrade
+  // verification completeness either.
+  const unavailableCount = refs.filter((_, i) => {
+    const verifiedByAny =
+      crossrefResults[i]?.["crossref_verified"] === true ||
+      openalexResults[i]?.["verified"] === true ||
+      openlibraryResults[i]?.["verified"] === true;
+    if (verifiedByAny) return false;
+    return [crossrefResults[i], openalexResults[i], openlibraryResults[i]].some(
+      (r) => r["status"] === "verification_unavailable",
+    );
+  }).length;
 
   return {
     crossrefResults,
