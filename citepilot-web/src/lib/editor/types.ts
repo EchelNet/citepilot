@@ -1,14 +1,14 @@
+export type EditorSuggestionCategory = "all" | "citation" | "style" | "claim" | "reference";
+
+export type EditorSuggestionFixType =
+  | "replace"
+  | "insert_placeholder"
+  | "correct_reference";
+
 export interface HighlightSpan {
   start: number;
   end: number;
 }
-
-export type EditorSuggestionFixType =
-  | "replace_text"
-  | "insert_citation"
-  | "insert_placeholder"
-  | "remove_text"
-  | "manual_review";
 
 export interface EditorSuggestion {
   id: string;
