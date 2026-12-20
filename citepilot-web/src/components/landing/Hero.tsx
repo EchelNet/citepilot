@@ -35,7 +35,7 @@ export default function Hero() {
           className="mb-4 sm:mb-6"
           data-testid="hero-badge"
         >
-          Academic Manuscript Integrity Engine
+          AI Citation Audit
         </Badge>
 
         {/* Display Headline in Manrope */}
@@ -43,8 +43,8 @@ export default function Hero() {
           className="font-display font-extrabold text-3xl sm:text-5xl md:text-6xl lg:text-[64px] leading-[1.08] tracking-[-0.0100em] text-[#221d16] max-w-4xl mx-auto"
           data-testid="hero-headline"
         >
-          Write with absolute <br className="hidden sm:inline" />
-          <span className="text-[#1E5E4B]">academic confidence.</span>
+          Verify every citation. <br className="hidden sm:inline" />
+          <span className="text-[#1E5E4B]">Before your reader does.</span>
         </h1>
 
         {/* Centered Editorial Subtext */}
@@ -52,8 +52,8 @@ export default function Hero() {
           className="mt-4 sm:mt-6 font-sans text-base sm:text-lg md:text-xl leading-relaxed text-[#5c5344] max-w-2xl mx-auto"
           data-testid="hero-subtext"
         >
-          CitePilot audits a manuscript in one pass for missing references, unsupported claims, and
-          retracted sources — so every citation can stand up to peer review.
+          Like an editor with a red pen, CitePilot marks up your manuscript for uncited claims and
+          missing or mismatched references, then checks each source against Crossref and OpenAlex for anything fabricated or quietly retracted. fabricated or quietly retracted.
         </p>
 
         {/* Dual CTAs */}
