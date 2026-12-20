@@ -5,7 +5,6 @@ import { ManuscriptEditorWorkspace } from "@/components/dashboard/editor/Manuscr
 import {
   auditReducer,
   auditSummary,
-  CHECK_IDS,
   createAuditState,
 } from "@/lib/auditState";
 import { DEMO_EXAMPLES } from "./examples";
@@ -22,8 +21,7 @@ export interface InteractiveDemoEditorProps {
  * export suite, with the same styles and interactions — seeded with a
  * snapshot of the audit the production pipeline returns for the sample
  * text (see examples.ts). The only demo-specific chrome is the example
- * switcher above the workspace. "Edit document" hands off to the real
- * dashboard, where the visitor can paste their own manuscript.
+ * switcher above the workspace.
  */
 export function InteractiveDemoEditor({
   defaultDraftId,
@@ -33,7 +31,6 @@ export function InteractiveDemoEditor({
     DEMO_EXAMPLES.find((example) => example.id === defaultDraftId)?.id ??
       DEMO_EXAMPLES[0].id
   );
-  const [resetNonce, setResetNonce] = useState(0);
   const example =
     DEMO_EXAMPLES.find((item) => item.id === activeExampleId) ??
     DEMO_EXAMPLES[0];
@@ -46,8 +43,8 @@ export function InteractiveDemoEditor({
         auditReducer(createAuditState(), {
           type: "audit/loaded",
           data: example.auditData,
-          checks: [...CHECK_IDS],
-          status: "complete",
+          checks: example.auditData.checks ?? [],
+          status: "completed",
           style: "apa7",
           mode: "full",
           at: 0,
@@ -91,14 +88,10 @@ export function InteractiveDemoEditor({
       </div>
 
       <ManuscriptEditorWorkspace
-        key={`${example.id}-${resetNonce}`}
+        key={example.id}
         initialText={example.text}
         auditData={example.auditData}
         audit={audit}
-        onEditDocument={() => {
-          window.location.href = "/dashboard";
-        }}
-        onReset={() => setResetNonce((nonce) => nonce + 1)}
       />
     </section>
   );
