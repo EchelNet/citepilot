@@ -25,13 +25,11 @@ describe("verification completeness", () => {
     vi.mocked(validateReferenceWithOpenLibrary).mockReset().mockResolvedValue({ status: "not_found" });
     vi.mocked(checkRetractionStatus).mockReset().mockResolvedValue({ is_retracted: false });
   });
-  it.each(["crossref", "openalex", "retraction"])("reports partial when one %s check fails", async (provider) => {
-    if (provider === "crossref") vi.mocked(validateReferenceWithCrossref).mockRejectedValueOnce(new Error("offline"));
+  it.each(["openalex"])("reports partial when one %s check fails", async (provider) => {
     if (provider === "openalex") {
       vi.mocked(validateReferenceWithCrossref).mockResolvedValueOnce({ crossref_verified: false });
       vi.mocked(validateReferenceWithOpenalex).mockRejectedValueOnce(new Error("offline"));
     }
-    if (provider === "retraction") vi.mocked(checkRetractionStatus).mockRejectedValueOnce(new Error("offline"));
     const result = await runAnalysisPipeline("Body", "References", [], "apa7");
     expect(result.status).toBe("partial");
     // One of two references could not be checked: the stage ran, so it is
@@ -40,6 +38,20 @@ describe("verification completeness", () => {
     expect(result.checks.find(c => c.name === "verification")?.message).toContain(
       "1 of 2 references"
     );
+  });
+
+  it("does not report partial when a fallback provider verifies the reference", async () => {
+    vi.mocked(validateReferenceWithCrossref).mockRejectedValueOnce(new Error("offline"));
+    const result = await runAnalysisPipeline("Body", "References", [], "apa7");
+    expect(result.status).toBe("completed");
+    expect(result.checks.find((c) => c.name === "verification")?.status).toBe("completed");
+  });
+
+  it("does not report partial when only the retraction check fails", async () => {
+    vi.mocked(checkRetractionStatus).mockRejectedValueOnce(new Error("offline"));
+    const result = await runAnalysisPipeline("Body", "References", [], "apa7");
+    expect(result.status).toBe("completed");
+    expect(result.checks.find((c) => c.name === "verification")?.status).toBe("completed");
   });
 
   it("reports unavailable only when no reference could be verified", async () => {
