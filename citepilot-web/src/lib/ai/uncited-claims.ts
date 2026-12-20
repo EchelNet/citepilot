@@ -1,7 +1,7 @@
 /**
  * Uncited factual/statistical claim detection.
  */
-import { callGeminiValidated } from "./llm";
+import { callGeminiValidated, mapWithConcurrency } from "./llm";
 import { UncitedClaimsResponseSchema } from "./schemas";
 import type { JsonObject, ParagraphMeta } from "./types";
 
@@ -64,7 +64,23 @@ export async function detectUncitedClaims(
     }
   }
   const findings: Array<{ paragraph_index: number; claim_text: string }> = [];
-  for (const chunk of chunks) {
+  // Pack paragraph chunks into ~12k-char batches so a long manuscript
+// needs a handful of LLM calls, not one sequential call per paragraph.
+const batches: (typeof chunks)[] = [];
+let batch: typeof chunks = [];
+let batchChars = 0;
+for (const chunk of chunks) {
+  if (batch.length > 0 && batchChars + chunk.text.length > 12000) {
+    batches.push(batch);
+    batch = [];
+    batchChars = 0;
+  }
+  batch.push(chunk);
+  batchChars += chunk.text.length;
+}
+if (batch.length > 0) batches.push(batch);
+
+const perBatch = await mapWithConcurrency(batches, 2, async (batchChunks) => {
     if (deadline !== undefined && Date.now() >= deadline) {
       throw Object.assign(new Error("Claim detection could not examine the entire document"), { kind: "budget_exhausted" });
     }
@@ -73,7 +89,7 @@ export async function detectUncitedClaims(
 Completely skip and ignore all statements describing the author's own research methodology ("this study draws on..."), Table of Contents headings ("Historical Roots..."), figure captions, personal positionality reflections, and dissertation overviews.
 
 Paragraphs payload:
-${JSON.stringify([chunk])}
+${JSON.stringify(batchChunks)}
 
 Return JSON with structure:
 {
@@ -94,8 +110,9 @@ Return JSON with structure:
       UncitedClaimsResponseSchema,
       { deadline }
     );
-    findings.push(...validated.uncited_claims);
-  }
+    return validated.uncited_claims;
+});
+findings.push(...perBatch.flat());
 
   return findings.map((c) => ({
     code: "UNCITED_FACTUAL_CLAIM",
