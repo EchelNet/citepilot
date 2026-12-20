@@ -68,7 +68,7 @@ interface DerivedFix {
  * suggestion that is itself manuscript text may be auto-applied. Everything
  * else is surfaced as guidance the author acts on themselves.
  */
-function deriveStyleFix(original: string, suggestion?: string): DerivedFix {
+/** Rewrite the year only when the target contains exactly one year;  * otherwise the correction is ambiguous and becomes guidance. */ function replaceSoleYear(original: string, year: string): string { const years = original.match(/(?:19|20)\d{2}/g) ?? []; return years.length === 1 ? original.replace(years[0], year) : original; } function deriveStyleFix(original: string, suggestion?: string): DerivedFix {   const years = original.match(/(?:19|20)\d{2}/g) ?? [];   return years.length === 1 ? original.replace(years[0], year) : original; }  function deriveStyleFix(original: string, suggestion?: string): DerivedFix {
   const raw = (suggestion || "").trim();
   if (!raw || raw === original) {
     return {
@@ -81,7 +81,7 @@ function deriveStyleFix(original: string, suggestion?: string): DerivedFix {
     /change the citation year to\s+((?:19|20)\d{2})/i
   );
   if (yearInstruction) {
-    const replacement = original.replace(/(?:19|20)\d{2}/, yearInstruction[1]);
+    const replacement = replaceSoleYear(original, yearInstruction[1]);
     if (replacement !== original) return { replacement, applyable: true };
   }
   const stripped = raw
@@ -91,7 +91,7 @@ function deriveStyleFix(original: string, suggestion?: string): DerivedFix {
     /^(add|insert|remove|check|verify|ensure|consider|use|include|provide|update|correct|change|replace)\b/i.test(
       stripped
     ) && !stripped.startsWith("(");
-  if (looksInstructional || stripped === original) {
+  if (!stripped || looksInstructional || stripped === original) {
     return { replacement: original, applyable: false, guidance: raw };
   }
   return { replacement: stripped, applyable: true };
@@ -105,7 +105,7 @@ function deriveCitationFix(original: string, issueMessage: string): DerivedFix {
     /reference(?: list entry)? year\s+((?:19|20)\d{2})/i
   );
   if (referenceYear) {
-    const replacement = original.replace(/(?:19|20)\d{2}/, referenceYear[1]);
+    const replacement = replaceSoleYear(original, referenceYear[1]);
     if (replacement !== original) return { replacement, applyable: true };
   }
   return {
