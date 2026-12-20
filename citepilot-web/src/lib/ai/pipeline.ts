@@ -17,6 +17,10 @@ import { validateReferenceWithCrossref } from "./crossref";
 import { validateReferenceWithOpenalex } from "./openalex";
 import { validateReferenceWithOpenLibrary } from "./openlibrary";
 import { detectUncitedClaims } from "./uncited-claims";
+import {
+  runAiFirstAuditShadow,
+  type ShadowAuditSummary,
+} from "./ai-first-audit";
 import { calculatePublicationRecency } from "./recency";
 import { checkRetractionStatus } from "./retraction";
 import { logStage } from "./log";
@@ -43,6 +47,10 @@ export interface PipelineResult {
   /** `completed` only when every attempted stage succeeded. */
   status: "completed" | "partial";
   checks: CheckStatus[];
+  /** AUDIT_ENGINE value in effect for this run (shadow by default). */
+  audit_engine: string;
+  /** AI-first shadow comparison; never affects the legacy result. */
+  shadow_audit: ShadowAuditSummary;
 }
 
 export interface PipelineContext {
@@ -321,12 +329,30 @@ export async function runAnalysisPipeline(
     throw coreErrors[0];
   }
 
+  // AI-first shadow audit (AUDIT_ENGINE, shadow by default): compare
+  // counts only; the legacy result below stays primary and unchanged.
+  const shadowAudit = await runAiFirstAuditShadow({
+    bodyText,
+    referencesText: refText,
+    citationStyle,
+    deadline,
+    legacyCounts: {
+      citations: citationResults.length,
+      references: refResults.length,
+      matches: matches.length,
+      style_warnings: styleWarnings.length,
+      uncited_claims: uncitedClaims.length,
+    },
+  });
+
   return {
     citations: citationResults,
     references: refResults,
     matches,
     style_warnings: styleWarnings,
     uncited_claims: uncitedClaims,
+    audit_engine: aiConfig.auditEngine,
+    shadow_audit: shadowAudit,
     recency: calculatePublicationRecency(refResults),
     status: failed.length > 0 ? "partial" : "completed",
     checks,
