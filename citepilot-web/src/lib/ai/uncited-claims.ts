@@ -112,7 +112,13 @@ Return JSON with structure:
     );
     return validated.uncited_claims;
 });
-findings.push(...perBatch.flat());
+// mapWithConcurrency settles each batch; rethrow the first failure so
+// the pipeline still reports this stage partial, as the sequential
+// per-paragraph loop did.
+for (const settled of perBatch) {
+  if (settled.status === "rejected") throw settled.reason;
+  findings.push(...settled.value);
+}
 
   return findings.map((c) => ({
     code: "UNCITED_FACTUAL_CLAIM",
