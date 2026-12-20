@@ -16,6 +16,12 @@ export interface UseRealtimeDocumentEditorOptions {
   onRequestReAudit?: (newText: string) => void;
 }
 
+/** Guidance findings have no safe automatic rewrite; accepting one would
+ * either insert an instruction into the manuscript or resolve it without
+ * changing anything. They can only be dismissed after the author acts. */
+const isApplyable = (s: EditorSuggestion) =>
+  s.applyable !== false && s.replacement !== s.original;
+
 export function useRealtimeDocumentEditor({
   initialText,
   initialAudit,
@@ -106,7 +112,7 @@ export function useRealtimeDocumentEditor({
   const acceptSuggestion = useCallback(
     (id: string) => {
       const target = suggestions.find((s) => s.id === id);
-      if (!target) return;
+      if (!target || !isApplyable(target)) return;
 
       const { newText, updatedSuggestions } = applySuggestionMutation(
         manuscriptText,
@@ -169,8 +175,12 @@ export function useRealtimeDocumentEditor({
       let currentList = [...suggestions];
 
       const targets = currentList.filter(
-        (s) => s.status === "active" && (category === "all" || s.category === category)
+        (s) =>
+          s.status === "active" &&
+          isApplyable(s) &&
+          (category === "all" || s.category === category)
       );
+      if (targets.length === 0) return;
 
       targets.forEach((target) => {
         // Re-find target in latest mutated list
