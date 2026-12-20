@@ -21,6 +21,12 @@ export interface EditorSuggestion {
   explanation: string;
   educationalContext?: string;
   ruleCode?: string;
+  /** False when CitePilot cannot safely rewrite the text for the author
+   * (e.g. a missing DOI): the UI shows guidance instead of an Apply fix
+   * button, so an instructional sentence can never replace manuscript text. */
+  applyable?: boolean;
+  /** What the author needs to do themselves when applyable is false. */
+  guidance?: string;
   severity: "high" | "medium" | "low";
   impactScore: number;
   status: "active" | "accepted" | "dismissed";

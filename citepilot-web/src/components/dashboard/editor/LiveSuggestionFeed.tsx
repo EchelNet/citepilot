@@ -11,6 +11,7 @@ import {
   CheckCircle2,
   ChevronRight,
   ShieldCheck,
+  PenLine,
 } from "lucide-react";
 
 export interface LiveSuggestionFeedProps {
@@ -44,6 +45,13 @@ const SEVERITY_STYLES: Record<EditorSuggestion["severity"], string> = {
   low: "bg-[#E7F0EC] text-[#1E5E4B] border-[#BFD3C0]",
 };
 
+/** A finding may only be auto-applied when CitePilot has a safe rewrite.
+ * Guidance findings (missing DOI, unmatched citation, retraction checks)
+ * must never offer an Apply button that replaces text with an instruction
+ * or resolves the finding without changing anything. */
+const isApplyable = (s: EditorSuggestion) =>
+  s.applyable !== false && s.replacement !== s.original;
+
 export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
   suggestions,
   filteredSuggestions,
@@ -56,7 +64,12 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
   className = "",
 }) => {
   const activeSuggestions = suggestions.filter((s) => s.status === "active");
-  const styleCount = activeSuggestions.filter((s) => s.category === "style").length;
+  const styleCount = activeSuggestions.filter(
+    (s) => s.category === "style" && isApplyable(s)
+  ).length;
+  const selectedApplyable = selectedSuggestion
+    ? isApplyable(selectedSuggestion)
+    : false;
 
   const ordered = [...filteredSuggestions].sort(
     (a, b) => SEVERITY_ORDER[a.severity] - SEVERITY_ORDER[b.severity]
@@ -111,6 +124,11 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
               >
                 {selectedSuggestion.severity}
               </span>
+              {!selectedApplyable && (
+                <span className="text-[10px] font-mono font-bold uppercase px-2 py-0.5 rounded-full border bg-[#ffffff] text-[#7a530c] border-[#ecd9a8]">
+                  Needs your input
+                </span>
+              )}
             </div>
 
             <button
@@ -132,22 +150,33 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
             </p>
           </div>
 
-          <div className="bg-[#ffffff] border border-[#d9cfb8] rounded-md p-2.5 text-xs font-mono space-y-1.5">
-            <div className="flex items-start gap-2 text-[#a32b21] bg-[#f3dcd6]/60 p-1 rounded">
-              <span className="font-bold select-none" aria-hidden="true">-</span>
-              <span className="line-through break-all">
-                <span className="sr-only">Remove: </span>
-                {selectedSuggestion.original}
-              </span>
+          {selectedApplyable ? (
+            <div className="bg-[#ffffff] border border-[#d9cfb8] rounded-md p-2.5 text-xs font-mono space-y-1.5">
+              <div className="flex items-start gap-2 text-[#a32b21] bg-[#f3dcd6]/60 p-1 rounded">
+                <span className="font-bold select-none" aria-hidden="true">-</span>
+                <span className="line-through break-all">
+                  <span className="sr-only">Remove: </span>
+                  {selectedSuggestion.original}
+                </span>
+              </div>
+              <div className="flex items-start gap-2 text-[#1E5E4B] bg-[#E7F0EC]/60 p-1 rounded">
+                <span className="font-bold select-none" aria-hidden="true">+</span>
+                <span className="font-semibold break-all">
+                  <span className="sr-only">Replace with: </span>
+                  {selectedSuggestion.replacement}
+                </span>
+              </div>
             </div>
-            <div className="flex items-start gap-2 text-[#1E5E4B] bg-[#E7F0EC]/60 p-1 rounded">
-              <span className="font-bold select-none" aria-hidden="true">+</span>
-              <span className="font-semibold break-all">
-                <span className="sr-only">Replace with: </span>
-                {selectedSuggestion.replacement}
-              </span>
+          ) : (
+            <div className="flex items-start gap-2 p-2.5 bg-[#ffffff] border border-[#ecd9a8] rounded-md text-xs text-[#5c5344]">
+              <PenLine className="w-3.5 h-3.5 text-[#7a530c] shrink-0 mt-0.5" aria-hidden="true" />
+              <p className="leading-relaxed">
+                <span className="font-bold text-[#221d16]">Needs your input. </span>
+                {selectedSuggestion.guidance ||
+                  "Edit the highlighted text yourself, then dismiss this finding."}
+              </p>
             </div>
-          </div>
+          )}
 
           {selectedSuggestion.metadata?.crossrefVerified && (
             <div className="px-2.5 py-2 bg-[#faf6ec] border border-[#d9cfb8] rounded-md text-[11px] font-mono flex flex-wrap items-center justify-between gap-2 text-[#5c5344]">
@@ -164,34 +193,37 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
             </div>
           )}
 
-          {selectedSuggestion.educationalContext && (
-            <div className="flex items-start gap-2 p-2 bg-[#faf6ec] border border-[#d9cfb8] rounded-md text-[11px] text-[#5c5344]">
-              <BookOpen className="w-3.5 h-3.5 text-[#1E5E4B] shrink-0 mt-0.5" aria-hidden="true" />
-              <p className="leading-snug">{selectedSuggestion.educationalContext}</p>
-            </div>
-          )}
+          {selectedSuggestion.educationalContext &&
+            selectedSuggestion.educationalContext !== selectedSuggestion.guidance && (
+              <div className="flex items-start gap-2 p-2 bg-[#faf6ec] border border-[#d9cfb8] rounded-md text-[11px] text-[#5c5344]">
+                <BookOpen className="w-3.5 h-3.5 text-[#1E5E4B] shrink-0 mt-0.5" aria-hidden="true" />
+                <p className="leading-snug">{selectedSuggestion.educationalContext}</p>
+              </div>
+            )}
 
           <div className="flex items-center gap-2 pt-1">
-            <button
-              type="button"
-              data-testid="accept-suggestion-button"
-              onClick={() => onAcceptSuggestion(selectedSuggestion.id)}
-              className="flex-1 min-h-11 bg-[#1E5E4B] hover:bg-[#174A3B] text-white text-xs font-bold py-2 px-3 rounded-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
-            >
-              <Check className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>
-                {selectedSuggestion.fixType === "insert_placeholder"
-                  ? "Insert citation marker"
-                  : selectedSuggestion.fixType === "correct_reference"
-                    ? "Correct reference"
-                    : "Apply fix"}
-              </span>
-            </button>
+            {selectedApplyable && (
+              <button
+                type="button"
+                data-testid="accept-suggestion-button"
+                onClick={() => onAcceptSuggestion(selectedSuggestion.id)}
+                className="flex-1 min-h-11 bg-[#1E5E4B] hover:bg-[#174A3B] text-white text-xs font-bold py-2 px-3 rounded-md flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>
+                  {selectedSuggestion.fixType === "insert_placeholder"
+                    ? "Insert citation marker"
+                    : selectedSuggestion.fixType === "correct_reference"
+                      ? "Correct reference"
+                      : "Apply fix"}
+                </span>
+              </button>
+            )}
 
             <button
               type="button"
               onClick={() => onDismissSuggestion(selectedSuggestion.id)}
-              className="min-h-11 border border-[#8f836c] hover:bg-[#faf6ec] text-[#5c5344] hover:text-[#221d16] text-xs font-semibold py-2 px-3 rounded-md flex items-center justify-center gap-1 transition-colors cursor-pointer"
+              className={`${selectedApplyable ? "" : "flex-1 "}min-h-11 border border-[#8f836c] hover:bg-[#faf6ec] text-[#5c5344] hover:text-[#221d16] text-xs font-semibold py-2 px-3 rounded-md flex items-center justify-center gap-1 transition-colors cursor-pointer`}
             >
               <X className="w-3 h-3" aria-hidden="true" />
               <span>Dismiss</span>
@@ -209,7 +241,7 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
           <h4 className="text-sm font-bold text-[#14181f] mb-1">No finding selected</h4>
           <p className="text-xs text-[#5c5344] max-w-xs leading-relaxed">
             Select a highlight in the manuscript, or pick a finding below, to see
-            the suggested fix.
+            what to do next.
           </p>
         </div>
       ) : null}
@@ -232,6 +264,7 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
           ) : (
             ordered.map((suggestion) => {
               const isSelected = selectedSuggestion?.id === suggestion.id;
+              const applyable = isApplyable(suggestion);
 
               return (
                 <li
@@ -260,6 +293,11 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
                       >
                         {suggestion.severity}
                       </span>
+                      {!applyable && (
+                        <span className="text-[9px] font-mono font-bold uppercase px-1.5 py-0.5 rounded-full border bg-[#ffffff] text-[#7a530c] border-[#ecd9a8]">
+                          Needs input
+                        </span>
+                      )}
                     </span>
                     <span className="block text-xs font-bold text-[#221d16] truncate mt-1">
                       {suggestion.title}
@@ -271,14 +309,16 @@ export const LiveSuggestionFeed: React.FC<LiveSuggestionFeedProps> = ({
                   </button>
 
                   <div className="flex items-center gap-1 pr-2 shrink-0">
-                    <button
-                      type="button"
-                      aria-label={`Apply fix for ${suggestion.title}`}
-                      onClick={() => onAcceptSuggestion(suggestion.id)}
-                      className="p-2 min-w-11 min-h-11 flex items-center justify-center bg-[#1E5E4B]/10 hover:bg-[#1E5E4B] text-[#1E5E4B] hover:text-white rounded-md transition-colors cursor-pointer"
-                    >
-                      <Check className="w-3.5 h-3.5" aria-hidden="true" />
-                    </button>
+                    {applyable && (
+                      <button
+                        type="button"
+                        aria-label={`Apply fix for ${suggestion.title}`}
+                        onClick={() => onAcceptSuggestion(suggestion.id)}
+                        className="p-2 min-w-11 min-h-11 flex items-center justify-center bg-[#1E5E4B]/10 hover:bg-[#1E5E4B] text-[#1E5E4B] hover:text-white rounded-md transition-colors cursor-pointer"
+                      >
+                        <Check className="w-3.5 h-3.5" aria-hidden="true" />
+                      </button>
+                    )}
                     <ChevronRight className="w-3.5 h-3.5 text-[#6b6152]" aria-hidden="true" />
                   </div>
                 </li>
