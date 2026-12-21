@@ -4,7 +4,8 @@ const styles = [
   { name: "MLA", rot: "-3deg" },
   { name: "Harvard", rot: "7deg" },
   { name: "Vancouver", rot: "-8deg" },
-  { name: "Chicago", rot: "3deg" },
+  { name: "Chicago Author-Date", rot: "3deg" },
+  { name: "Chicago Notes", rot: "-3deg" },
   { name: "IEEE", rot: "-4deg" },
   { name: "OSCOLA", rot: "6deg" },
   { name: "Turabian", rot: "-2deg" },
@@ -23,7 +24,7 @@ export default function CitationStyles() {
           </h2>
           <p className="mt-3.5 text-ink-soft text-base leading-[1.6]">
             CitePilot&apos;s style engine understands the formatting conventions
-            and punctuation rules of nine citation styles, so it flags real
+            and punctuation rules of ten citation styles, so it flags real
             errors — not just stylistic variation.
           </p>
         </div>
@@ -32,7 +33,7 @@ export default function CitationStyles() {
           {styles.map((s) => (
             <div
               key={s.name}
-              className="w-[78px] h-[78px] sm:w-[88px] sm:h-[88px] rounded-full border-3 border-ink-soft flex items-center justify-center text-center font-type font-bold text-[11px] sm:text-xs text-ink-soft uppercase tracking-wider bg-paper-card"
+              className="w-[78px] h-[78px] sm:w-[88px] sm:h-[88px] rounded-full border-3 border-ink-soft flex items-center justify-center text-center px-2 leading-tight font-type font-bold text-[11px] sm:text-xs text-ink-soft uppercase tracking-wider bg-paper-card"
               style={{ transform: `rotate(${s.rot})` }}
             >
               {s.name}
@@ -43,7 +44,7 @@ export default function CitationStyles() {
         <p className="mt-8 pt-5 border-t border-dashed border-rule font-type text-xs sm:text-sm font-semibold text-ink-soft">
           Sources checked against:{" "}
           <b className="text-ink">
-            Crossref · DOI.org
+            Crossref · OpenAlex · DOI.org
           </b>
         </p>
       </div>
