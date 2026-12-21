@@ -7,6 +7,7 @@ import FAQ from "../FAQ";
 import HowItWorks from "../HowItWorks";
 import SubscriptionSection from "../SubscriptionSection";
 import Hero from "../Hero";
+import CitationStyles from "../CitationStyles";
 
 vi.mock("next/navigation", () => ({
   useRouter: () => ({ push: vi.fn() }),
@@ -90,6 +91,20 @@ describe("product copy matches implemented behaviour", () => {
     expect(text).not.toMatch(/unlimited words/i);
     expect(text).not.toMatch(/priority processing/i);
     expect(text).toContain("All 10 citation styles");
+    expect(text.match(/Coming Soon/g)).toHaveLength(2);
+    expect(text).toContain("Crossref & OpenAlex");
+    expect(text).not.toMatch(/Subscribe securely with PayPal/i);
+    expect(text).not.toMatch(/Automated monthly subscription via PayPal/i);
+  });
+
+  it("shows ten styles and Crossref, OpenAlex and DOI sources", () => {
+    const { container } = render(<CitationStyles />);
+    const text = visibleText(container);
+    expect(text).toContain("ten citation styles");
+    expect(text).toContain("Chicago Author-Date");
+    expect(text).toContain("Chicago Notes");
+    expect(text).toContain("Crossref · OpenAlex · DOI.org");
+    expect(text).not.toMatch(/nine citation styles/i);
   });
 
   it("describes the pipeline without real-time or any-length promises", () => {

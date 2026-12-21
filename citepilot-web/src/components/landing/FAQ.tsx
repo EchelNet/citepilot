@@ -29,11 +29,11 @@ const faqs = [
   },
   {
     q: "What is the difference between the Free and Professional plans?",
-    a: "The Free plan audits up to 1,500 words per audit, with checks across every supported citation style. The Professional plan ($12.99/month) audits up to 200,000 characters, includes Crossref/OpenAlex verification, annotated DOCX and PDF exports, and email support.",
+    a: "The Free plan audits up to 1,500 words per audit, with checks across every supported citation style. The Professional plan ($12.99/month) is coming soon — it will audit up to 200,000 characters and include Crossref/OpenAlex verification, annotated DOCX and PDF exports, and email support. Join the waitlist from the pricing section above.",
   },
   {
     q: "How do I cancel my subscription?",
-    a: "You can cancel your subscription at any time directly from your PayPal account — no need to contact us. Your access continues until the end of the current billing period.",
+    a: "Paid plans are coming soon, so there is nothing to cancel yet. If you have an existing subscription, you can cancel it at any time directly from your PayPal account — no need to contact us. Your access continues until the end of the current billing period.",
   },
 ];
 

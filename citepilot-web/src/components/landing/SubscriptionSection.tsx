@@ -1,7 +1,6 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import PayPalSubscriptionButton from "../subscription/PayPalSubscriptionButton";
 
 export default function SubscriptionSection() {
   const router = useRouter();
@@ -113,9 +112,9 @@ export default function SubscriptionSection() {
           </div>
 
           {/* Professional Tier */}
-          <div className="bg-paper-card border-3 border-ink rounded-2xl p-6 sm:p-8 flex flex-col justify-between shadow-lg relative overflow-hidden">
-            <div className="absolute top-0 right-0 bg-[#3b6647] text-white text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-bl-xl">
-              Recommended
+          <div className="bg-paper-card border-2 border-rule rounded-2xl p-6 sm:p-8 flex flex-col justify-between hover:border-ink transition-all duration-200 relative overflow-hidden">
+            <div className="absolute top-0 right-0 bg-ink text-paper text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-bl-xl">
+              Coming Soon
             </div>
 
             <div>
@@ -131,7 +130,7 @@ export default function SubscriptionSection() {
                   <span className="text-ink-soft text-sm font-semibold ml-1">/ month</span>
                 </div>
                 <p className="text-xs text-ink-soft font-semibold mt-1">
-                  Automated monthly subscription via PayPal
+                  Coming soon — join the waitlist for launch updates
                 </p>
               </div>
 
@@ -142,7 +141,7 @@ export default function SubscriptionSection() {
               <ul className="space-y-3 mb-6 text-sm text-ink font-medium">
                 {[
                   "<strong>Unlimited</strong> manuscript & reference audits",
-                  "<strong>Cross-verification</strong> with Crossref metadata & retraction flags",
+                  "<strong>Cross-verification</strong> with Crossref & OpenAlex metadata & retraction flags",
                   "<strong>All 10 citation styles</strong> & style rule inspection",
                   "Annotated DOCX & PDF diagnostic reports",
                   "Responsive email support",
@@ -156,14 +155,9 @@ export default function SubscriptionSection() {
             </div>
 
             <div className="mt-4 pt-4 border-t border-rule">
-              <p className="text-xs font-bold text-center text-ink-soft mb-3">
-                Subscribe securely with PayPal:
-              </p>
-              <PayPalSubscriptionButton />
-              <p className="text-[11px] text-center text-ink-soft opacity-75 mt-2">
-                <i className="fas fa-shield-alt text-[#285235] mr-1" />
-                Cancel anytime from your PayPal account. 256-bit SSL Encryption.
-              </p>
+              <a href="mailto:support@citepilot.ai?subject=CitePilot%20Professional%20Plan" className="w-full py-3 px-4 border-2 border-rule rounded-xl font-extrabold text-ink-soft bg-paper hover:bg-paper-card transition-colors text-center block">
+                Email us to join the waitlist
+              </a>
             </div>
           </div>
         </div>
