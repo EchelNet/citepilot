@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import type { AuditResponse, AuditMode, CitationStyle } from "@/lib/types";
 import type { AuditSummary } from "@/lib/auditState";
 import { ResultsView } from "./ResultsView";
+import { DocumentEditorCanvas } from "./DocumentEditorCanvas";
 import { useRealtimeDocumentEditor } from "@/lib/editor/useRealtimeDocumentEditor";
 
 import Modal from "@/components/ui/Modal";
@@ -88,8 +89,9 @@ export const ManuscriptEditorWorkspace: React.FC<ManuscriptEditorWorkspaceProps>
               Edited since the last audit — re-run it to refresh findings.
             </p>
           )}
-        <ResultsView
-          auditData={auditData ?? ({ citations: [], references: [] } as AuditResponse)}
+        {auditData ? (
+          <ResultsView
+            auditData={auditData}
           audit={audit}
           summary={findings}
           documentName={documentName}
@@ -114,6 +116,23 @@ export const ManuscriptEditorWorkspace: React.FC<ManuscriptEditorWorkspaceProps>
           onUpdateText={updateText}
           onHoverSuggestion={setHoveredSuggestionId}
         />
+      ) : (
+        <div data-testid="manuscript-preview" className="rounded-2xl border border-[#e3d9c8] bg-[#fffdf8] p-4 sm:p-6">
+          <p className="text-sm font-bold text-[#221d16]">Manuscript preview</p>
+          <p className="mt-1 text-sm text-[#5c5344]">Run Check citations to see your in-text citations, reference list and annotated article results.</p>
+          <div className="mt-4">
+            <DocumentEditorCanvas
+              currentText={manuscriptText}
+              initialHtml={initialHtml}
+              textSegments={textSegments}
+              isCustomTyping={isCustomTyping}
+              onUpdateText={updateText}
+              onSelectSuggestion={setSelectedSuggestionId}
+              onHoverSuggestion={setHoveredSuggestionId}
+            />
+          </div>
+        </div>
+      )}
         </div>
 
       <Modal

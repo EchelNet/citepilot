@@ -449,6 +449,8 @@ export default function DashboardView() {
                   documentName={documentName}
                   onTextChange={handleTextChange}
                   onRequestReAudit={() => void runAudit()}
+            style={style}
+            onStyleChange={setStyle}
                 />
               ) : null}
             </div>
