@@ -102,6 +102,9 @@ export default function DashboardView() {
   const handlePanelChange = useCallback((panel: string) => {
     setActivePanel(panel);
     setMobileNavOpen(false);
+    if (panel === "findings") {
+      requestAnimationFrame(() => document.querySelector('[data-testid="results-view"]')?.scrollIntoView({ behavior: "smooth", block: "start" }));
+    }
   }, []);
 
   const handleModeChange = useCallback((newMode: AuditMode) => {

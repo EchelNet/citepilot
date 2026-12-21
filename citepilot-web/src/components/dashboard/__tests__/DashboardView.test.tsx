@@ -64,6 +64,13 @@ function typeIntoTextarea(value: string) {
   return textarea;
 }
 
+function expandResultsSections() {
+  for (const id of ["results-section-intext", "results-section-references", "results-section-annotated"]) {
+    const el = screen.queryByTestId(id);
+    if (el && el.getAttribute("aria-expanded") !== "true") fireEvent.click(el);
+  }
+}
+
 describe("dashboard workflow", () => {
   it.each(["rtf", "bib"])("keeps uploaded %s as a file until server normalization", async (extension) => {
     runAuditMock.mockResolvedValue({ ...COMPLETED_RESPONSE, manuscript_text: "Normalized manuscript" });
@@ -76,6 +83,7 @@ describe("dashboard workflow", () => {
     expect(form.get("file")).toBe(file);
     expect(form.has("text")).toBe(false);
     await waitFor(() => expect(screen.getByTestId("audit-state-headline")).toHaveTextContent("Audit completed"));
+    expandResultsSections();
     expect(screen.getByTestId("document-editor-canvas").textContent).toContain("Normalized manuscript");
   });
   beforeEach(() => {
@@ -163,8 +171,9 @@ describe("dashboard workflow", () => {
     // Switching to Export and back preserves the editor and its text.
     fireEvent.click(screen.getByRole("button", { name: "Export" }));
     expect(screen.getByRole("heading", { name: "Export" })).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Editor" }));
+    fireEvent.click(screen.getByRole("button", { name: "Manuscript" }));
 
+    expandResultsSections();
     expect(screen.getByTestId("document-editor-canvas")).toBeInTheDocument();
     expect(
       within(screen.getByTestId("document-editor-canvas")).getByText(
@@ -247,6 +256,7 @@ describe("dashboard workflow", () => {
     // empty document that was open before.
     const textarea = screen.queryByRole("textbox");
     expect(textarea).toBeNull(); // input replaced by the review canvas
+    expandResultsSections();
     expect(
       screen.getByTestId("document-editor-canvas").textContent
     ).toContain("Saved manuscript text (Lee, 2022).");

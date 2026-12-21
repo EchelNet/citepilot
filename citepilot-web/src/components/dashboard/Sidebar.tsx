@@ -7,7 +7,7 @@ import BrandLogo from "../brand/BrandLogo";
 import {
   FileText,
   History,
-  FileDown,
+  FileDown, ListChecks,
   Sparkles,
   X,
   ArrowLeft,
@@ -22,7 +22,8 @@ interface SidebarProps {
 }
 
 const navItems = [
-  { panel: "editor", icon: FileText, label: "Editor" },
+  { panel: "editor", icon: FileText, label: "Manuscript" },
+  { panel: "findings", icon: ListChecks, label: "Audit findings" },
   { panel: "history", icon: History, label: "History" },
   { panel: "export", icon: FileDown, label: "Export" },
 ];

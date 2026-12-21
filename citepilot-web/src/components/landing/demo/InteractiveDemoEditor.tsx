@@ -8,6 +8,7 @@ import {
   createAuditState,
 } from "@/lib/auditState";
 import { DEMO_EXAMPLES } from "./examples";
+import type { CitationStyle } from "@/lib/types";
 
 export interface InteractiveDemoEditorProps {
   defaultDraftId?: string;
@@ -16,7 +17,7 @@ export interface InteractiveDemoEditorProps {
 
 /**
  * The landing demo is the dashboard, not a mock of it. It renders the
- * production ManuscriptEditorWorkspace — same manuscript canvas, findings
+ * production ManuscriptEditorWorkspace — same black results bar, three-section results, findings
  * summary, findings feed, Edit/Reset toolbar, reset confirmation and
  * export suite, with the same styles and interactions — seeded with a
  * snapshot of the audit the production pipeline returns for the sample
@@ -27,6 +28,7 @@ export function InteractiveDemoEditor({
   defaultDraftId,
   className = "",
 }: InteractiveDemoEditorProps) {
+  const [demoStyle, setDemoStyle] = useState<CitationStyle>("apa7");
   const [activeExampleId, setActiveExampleId] = useState(
     DEMO_EXAMPLES.find((example) => example.id === defaultDraftId)?.id ??
       DEMO_EXAMPLES[0].id
@@ -92,6 +94,8 @@ export function InteractiveDemoEditor({
         initialText={example.text}
         auditData={example.auditData}
         audit={audit}
+        style={demoStyle}
+        onStyleChange={setDemoStyle}
       />
     </section>
   );
