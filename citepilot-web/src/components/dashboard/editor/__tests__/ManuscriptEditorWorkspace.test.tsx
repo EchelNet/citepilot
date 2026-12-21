@@ -119,12 +119,14 @@ Vaswani, A. et al. (2017). Attention is all you need. NeurIPS.`;
       />
     );
 
-    expandResultsSections();
+    expect(screen.getByTestId("manuscript-preview")).toBeInTheDocument();
     expect(screen.getByTestId("document-editor-canvas")).toBeInTheDocument();
     expect(screen.getByText(/Chapter 1: Introduction/i)).toBeInTheDocument();
     expect(screen.getByText(/Word document paragraphs extracted in realtime/i)).toBeInTheDocument();
-    expect(screen.getByTestId("findings-summary")).toBeInTheDocument();
-    expect(screen.getByTestId("live-suggestion-feed")).toBeInTheDocument();
+    expect(screen.queryByTestId("results-view")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("findings-summary")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("live-suggestion-feed")).not.toBeInTheDocument();
+    expect(screen.queryByText(/\[0\/0\]/)).not.toBeInTheDocument();
   });
 
   it("selects suggestion when clicking on highlight span in canvas and displays inspection card", () => {

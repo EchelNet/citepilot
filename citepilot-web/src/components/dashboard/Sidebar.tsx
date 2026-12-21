@@ -24,8 +24,8 @@ interface SidebarProps {
 const navItems = [
   { panel: "editor", icon: FileText, label: "Manuscript" },
   { panel: "findings", icon: ListChecks, label: "Audit findings" },
-  { panel: "history", icon: History, label: "History" },
   { panel: "export", icon: FileDown, label: "Export" },
+  { panel: "history", icon: History, label: "History" },
 ];
 
 const FOCUSABLE =
