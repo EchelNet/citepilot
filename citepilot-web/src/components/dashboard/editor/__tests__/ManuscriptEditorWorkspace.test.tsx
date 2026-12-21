@@ -17,6 +17,12 @@ vi.mock("@/lib/utils", () => ({
   downloadBlob: vi.fn(),
 }));
 
+function expandResultsSections() {
+  fireEvent.click(screen.getByTestId("results-section-intext"));
+  fireEvent.click(screen.getByTestId("results-section-references"));
+  fireEvent.click(screen.getByTestId("results-section-annotated"));
+}
+
 describe("ManuscriptEditorWorkspace Component", () => {
   const sampleManuscript = `Introduction
 Large language models require rigorous citation verification (Vaswani et al. 2017).
@@ -88,6 +94,8 @@ Vaswani, A. et al. (2017). Attention is all you need. NeurIPS.`;
     );
 
     // Left canvas (DocumentEditorCanvas)
+    expandResultsSections();
+    expect(screen.getByTestId("results-view")).toBeInTheDocument();
     expect(screen.getByTestId("document-editor-canvas")).toBeInTheDocument();
     expect(screen.getByText(/^Manuscript$/)).toBeInTheDocument();
 
@@ -111,6 +119,7 @@ Vaswani, A. et al. (2017). Attention is all you need. NeurIPS.`;
       />
     );
 
+    expandResultsSections();
     expect(screen.getByTestId("document-editor-canvas")).toBeInTheDocument();
     expect(screen.getByText(/Chapter 1: Introduction/i)).toBeInTheDocument();
     expect(screen.getByText(/Word document paragraphs extracted in realtime/i)).toBeInTheDocument();
@@ -127,6 +136,7 @@ Vaswani, A. et al. (2017). Attention is all you need. NeurIPS.`;
       />
     );
 
+    expandResultsSections();
     // Find highlight span in canvas
     const highlightSpan = screen.getAllByRole("button").find((btn) =>
       btn.getAttribute("data-testid")?.startsWith("highlight-span-")
@@ -154,6 +164,7 @@ Vaswani, A. et al. (2017). Attention is all you need. NeurIPS.`;
       />
     );
 
+    expandResultsSections();
     // Click the first highlight span to open suggestion card
     const highlightSpan = screen.getAllByRole("button").find((btn) =>
       btn.getAttribute("data-testid")?.startsWith("highlight-span-")
@@ -210,6 +221,7 @@ Vaswani, A. et al. (2017). Attention is all you need. NeurIPS.`;
     );
 
     // Accept a fix, which edits the draft.
+    expandResultsSections();
     const highlightSpan = screen.getAllByRole("button").find((btn) =>
       btn.getAttribute("data-testid")?.startsWith("highlight-span-")
     );

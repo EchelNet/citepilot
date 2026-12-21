@@ -7,6 +7,13 @@ import { InteractiveDemoEditor } from "../InteractiveDemoEditor";
 import { DEMO_EXAMPLES } from "../examples";
 import { adaptAuditResponseToSuggestions } from "@/lib/editor/suggestionAdapter";
 
+function expandResultsSections() {
+  for (const id of ["results-section-intext", "results-section-references", "results-section-annotated"]) {
+    const el = screen.queryByTestId(id);
+    if (el && el.getAttribute("aria-expanded") !== "true") fireEvent.click(el);
+  }
+}
+
 describe("InteractiveDemoEditor (the dashboard workspace, seeded)", () => {
   afterEach(() => {
     cleanup();
@@ -16,6 +23,7 @@ describe("InteractiveDemoEditor (the dashboard workspace, seeded)", () => {
     render(<InteractiveDemoEditor />);
 
     expect(screen.getByTestId("interactive-demo-editor")).toBeInTheDocument();
+    expandResultsSections();
     expect(screen.getByTestId("document-editor-canvas")).toBeInTheDocument();
     expect(screen.getByTestId("findings-summary")).toBeInTheDocument();
     expect(screen.getByTestId("live-suggestion-feed")).toBeInTheDocument();
@@ -27,6 +35,7 @@ describe("InteractiveDemoEditor (the dashboard workspace, seeded)", () => {
     render(<InteractiveDemoEditor />);
 
     // Same titles, in the same human wording, as the production audit.
+    expandResultsSections();
     expect(screen.getByText("Missing comma in citation")).toBeInTheDocument();
     expect(screen.getByText("Unsubstantiated empirical claim")).toBeInTheDocument();
     expect(
@@ -47,6 +56,7 @@ describe("InteractiveDemoEditor (the dashboard workspace, seeded)", () => {
   it("applies a one-click fix through the production mutation engine", () => {
     render(<InteractiveDemoEditor />);
 
+    expandResultsSections();
     fireEvent.click(screen.getByTestId("highlight-span-style-0"));
     fireEvent.click(screen.getByTestId("accept-suggestion-button"));
 
@@ -61,6 +71,7 @@ describe("InteractiveDemoEditor (the dashboard workspace, seeded)", () => {
   it("corrects the citation year to the reference-list year", () => {
     render(<InteractiveDemoEditor />);
 
+    expandResultsSections();
     fireEvent.click(screen.getByTestId("highlight-span-citation-0"));
     fireEvent.click(screen.getByTestId("accept-suggestion-button"));
 
@@ -72,9 +83,10 @@ describe("InteractiveDemoEditor (the dashboard workspace, seeded)", () => {
   it("offers guidance, not a destructive Apply button, for a missing DOI", () => {
     render(<InteractiveDemoEditor />);
 
+    expandResultsSections();
     fireEvent.click(screen.getByTestId("highlight-span-style-1"));
 
-    expect(screen.getByText(/needs your input/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/needs your input/i).length).toBeGreaterThan(0);
     expect(screen.queryByTestId("accept-suggestion-button")).toBeNull();
     expect(
       screen.getByTestId("interactive-manuscript-canvas").textContent
@@ -84,13 +96,15 @@ describe("InteractiveDemoEditor (the dashboard workspace, seeded)", () => {
   it("switches between worked examples", () => {
     render(<InteractiveDemoEditor />);
 
+    expandResultsSections();
     expect(screen.getByTestId("highlight-span-citation-0")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("tab", { name: "Patient adherence" }));
 
+    expandResultsSections();
     expect(screen.getByTestId("highlight-span-style-0")).toBeInTheDocument();
     expect(screen.queryByTestId("highlight-span-citation-0")).toBeNull();
-    expect(screen.getByText(/88\.5%/)).toBeInTheDocument();
+    expect(screen.getAllByText(/88\.5%/).length).toBeGreaterThan(0);
   });
 
   it("seeds each example with a dashboard audit snapshot, not hand-authored findings", () => {

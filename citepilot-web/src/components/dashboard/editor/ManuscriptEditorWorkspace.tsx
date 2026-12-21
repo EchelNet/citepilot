@@ -1,14 +1,11 @@
 "use client";
 
 import React, { useState } from "react";
-import type { AuditResponse, AuditMode } from "@/lib/types";
+import type { AuditResponse, AuditMode, CitationStyle } from "@/lib/types";
 import type { AuditSummary } from "@/lib/auditState";
-import { DocumentEditorCanvas } from "./DocumentEditorCanvas";
-import { FindingsSummaryWidget } from "./RigorScoreWidget";
-import { LiveSuggestionFeed } from "./LiveSuggestionFeed";
-import { DocumentExportSuite } from "./DocumentExportSuite";
+import { ResultsView } from "./ResultsView";
 import { useRealtimeDocumentEditor } from "@/lib/editor/useRealtimeDocumentEditor";
-import { RotateCcw, Edit3, Eye } from "lucide-react";
+
 import Modal from "@/components/ui/Modal";
 
 export interface ManuscriptEditorWorkspaceProps {
@@ -23,6 +20,10 @@ export interface ManuscriptEditorWorkspaceProps {
   onTextChange?: (newText: string) => void;
   onRequestReAudit?: (newText: string) => void;
   className?: string;
+  style?: CitationStyle;
+  onStyleChange?: (style: CitationStyle) => void;
+  onStartAgain?: () => void;
+  checking?: boolean;
 }
 
 export const ManuscriptEditorWorkspace: React.FC<ManuscriptEditorWorkspaceProps> = ({
@@ -34,12 +35,16 @@ export const ManuscriptEditorWorkspace: React.FC<ManuscriptEditorWorkspaceProps>
   documentName = "manuscript.docx",
   onTextChange,
   onRequestReAudit,
+  style,
+  onStyleChange,
+  onStartAgain,
+  checking,
   className = "",
 }) => {
   const {
     manuscriptText,
     suggestions,
-    filteredSuggestions,
+    
     selectedSuggestion,
     isCustomTyping,
     isDirty,
@@ -52,7 +57,7 @@ export const ManuscriptEditorWorkspace: React.FC<ManuscriptEditorWorkspaceProps>
     dismissSuggestion,
     updateText,
     resetDraft,
-    acceptAllInCategory,
+    
   } = useRealtimeDocumentEditor({
     initialText,
     initialAudit: auditData,
@@ -78,97 +83,38 @@ export const ManuscriptEditorWorkspace: React.FC<ManuscriptEditorWorkspaceProps>
           Manuscript review
         </h2>
 
-        {/* Action bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              data-testid="workspace-toggle-edit-mode-btn"
-              onClick={() => setIsCustomTyping(!isCustomTyping)}
-              aria-pressed={isCustomTyping}
-              className={[
-                "h-11 px-3 text-xs font-bold rounded-lg border shadow-none flex items-center gap-1.5 transition-colors cursor-pointer select-none",
-                isCustomTyping
-                  ? "bg-[#ffffff] text-[#1E5E4B] border-[#1E5E4B]"
-                  : "text-[#5c5344] hover:text-[#221d16] border-[#8f836c] bg-[#ffffff] hover:bg-[#d9cfb8]",
-              ].join(" ")}
-            >
-              {isCustomTyping ? (
-                <>
-                  <Eye className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Review findings</span>
-                </>
-              ) : (
-                <>
-                  <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
-                  <span>Edit document</span>
-                </>
-              )}
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setConfirmReset(true)}
-              disabled={!isDirty}
-              aria-label="Reset manuscript to the last audited text"
-              className={[
-                "h-11 px-3 text-xs font-bold rounded-lg border shadow-none flex items-center gap-1.5 transition-colors select-none",
-                isDirty
-                  ? "text-[#5c5344] hover:text-[#221d16] border-[#8f836c] bg-[#ffffff] hover:bg-[#d9cfb8] cursor-pointer"
-                  : "text-[#6b6152] border-[#d9cfb8] bg-transparent cursor-not-allowed opacity-60",
-              ].join(" ")}
-            >
-              <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Reset</span>
-            </button>
-          </div>
-
           {isStale && (
             <p className="text-[11px] font-semibold text-[#7a530c] bg-[#f1e4c8] border border-[#ecd9a8] rounded-lg px-2.5 py-1.5">
               Edited since the last audit — re-run it to refresh findings.
             </p>
           )}
+        <ResultsView
+          auditData={auditData ?? ({ citations: [], references: [] } as AuditResponse)}
+          audit={audit}
+          summary={findings}
+          documentName={documentName}
+          manuscriptText={initialText}
+          editorText={manuscriptText}
+          suggestions={suggestions}
+          selectedSuggestionId={selectedSuggestion?.id ?? null}
+          onSelectSuggestion={setSelectedSuggestionId}
+          onAcceptSuggestion={acceptSuggestion}
+          onDismissSuggestion={dismissSuggestion}
+          isCustomTyping={isCustomTyping}
+          onToggleEdit={() => setIsCustomTyping((v) => !v)}
+          isDirty={isDirty}
+          onResetRequest={() => setConfirmReset(true)}
+          style={style}
+          onStyleChange={onStyleChange}
+          onStartAgain={onStartAgain}
+          onCheckAgain={onRequestReAudit ? () => onRequestReAudit(manuscriptText) : undefined}
+          checking={checking}
+          initialHtml={initialHtml}
+          textSegments={textSegments}
+          onUpdateText={updateText}
+          onHoverSuggestion={setHoveredSuggestionId}
+        />
         </div>
-
-        {/* Document + findings split */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
-          <div className="lg:col-span-7 w-full">
-            <DocumentEditorCanvas
-              currentText={manuscriptText}
-              initialHtml={initialHtml}
-              textSegments={textSegments}
-              isCustomTyping={isCustomTyping}
-              onUpdateText={updateText}
-              onSelectSuggestion={setSelectedSuggestionId}
-              onHoverSuggestion={setHoveredSuggestionId}
-            />
-          </div>
-
-          <div className="lg:col-span-5 w-full flex flex-col gap-5">
-            <FindingsSummaryWidget summary={findings} audit={audit} />
-
-            <LiveSuggestionFeed
-              suggestions={suggestions}
-              filteredSuggestions={filteredSuggestions}
-              selectedSuggestion={selectedSuggestion}
-              audit={audit}
-              onSelectSuggestion={setSelectedSuggestionId}
-              onAcceptSuggestion={acceptSuggestion}
-              onDismissSuggestion={dismissSuggestion}
-              onAcceptAllStyle={() => acceptAllInCategory("style")}
-            />
-          </div>
-        </div>
-
-        <div className="pt-2">
-          <DocumentExportSuite
-            data={auditData}
-            audit={audit}
-            manuscriptText={manuscriptText}
-            documentName={documentName}
-          />
-        </div>
-      </div>
 
       <Modal
         open={confirmReset}
