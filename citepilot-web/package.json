@@ -23,6 +23,7 @@
     "@lexical/utils": "^0.49.0",
     "@supabase/ssr": "^0.5.2",
     "@supabase/supabase-js": "^2.49.1",
+    "@vercel/analytics": "^2.0.1",
     "docx": "^9.8.1",
     "lexical": "^0.49.0",
     "lucide-react": "^1.28.0",
